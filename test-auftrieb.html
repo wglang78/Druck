@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Auftrieb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: Prüfungsbogen im Stil der Druckwerkstatt – Kopf mit Name, Themenblöcke mit nummerierten Aufgaben, nach der Abgabe Auswertung oben */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14212b; --muted:#5a6b78; --line:#d5dee5;
+  --accent:#1f5fa8; --accent-soft:#e2ecf7; --gauge:#d2452b;
+  --ok:#1f8a55; --ok-soft:#e1f3e9; --bad:#c0392b; --bad-soft:#f9e3e0; --warn:#a86a00; --warn-soft:#fdf1d8;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1820; --surface:#16222c; --ink:#e4ecf2; --muted:#93a5b3; --line:#2a3a47;
+  --accent:#6ea8ec; --accent-soft:#1c3048; --gauge:#ff7a5c;
+  --ok:#4cc38a; --ok-soft:#173527; --bad:#ff7b6b; --bad-soft:#3a1d1a; --warn:#f0b43c; --warn-soft:#3a2f17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1820; --surface:#16222c; --ink:#e4ecf2; --muted:#93a5b3; --line:#2a3a47;
+  --accent:#6ea8ec; --accent-soft:#1c3048; --gauge:#ff7a5c;
+  --ok:#4cc38a; --ok-soft:#173527; --bad:#ff7b6b; --bad-soft:#3a1d1a; --warn:#f0b43c; --warn-soft:#3a2f17; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:18px;display:grid;gap:4px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:800;font-size:1.45rem;margin:0;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.1rem;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+main .wrap{padding-block:24px 80px;display:grid;gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.intro{display:grid;gap:14px}
+.intro ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.field{display:grid;gap:4px;max-width:420px}
+.field label{font-weight:700}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px}
+button.primary{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.topic{display:grid;gap:14px}
+.topic-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.q{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.q.ok{border-left-color:var(--ok)} .q.part{border-left-color:var(--warn)} .q.no{border-left-color:var(--bad)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.qnum{font-family:var(--f-display);font-weight:800}
+.qtype{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pts{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);white-space:nowrap}
+.q.ok .pts{color:var(--ok);font-weight:600} .q.part .pts{color:var(--warn);font-weight:600} .q.no .pts{color:var(--bad);font-weight:600}
+.qtext{margin:0;max-width:68ch}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.opts input{margin-top:.3em;width:1.05rem;height:1.05rem;accent-color:var(--accent);flex:none}
+.opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts label.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.match{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--bg);border:2px solid transparent}
+.mrow.right{border-color:var(--ok);background:var(--ok-soft)} .mrow.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mrow select{width:100%}
+.mrow .sol{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:1.15rem}
+.calc input{font-family:var(--f-mono);font-size:inherit;width:10ch;text-align:right}
+.calc select{font-family:var(--f-mono)}
+.given{font-family:var(--f-mono);font-size:.9rem;background:var(--bg);border-radius:8px;padding:8px 12px;margin:0}
+.fb{border-radius:10px;padding:10px 14px;margin:0;font-size:.95rem}
+.fb.ok{background:var(--ok-soft)} .fb.part{background:var(--warn-soft)} .fb.no{background:var(--bad-soft)}
+.fb b{font-family:var(--f-display)}
+.submitbar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 0;z-index:5}
+.submitbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{font-family:var(--f-mono);font-size:.9rem;color:var(--muted)}
+.progress b{color:var(--ink)}
+.warnbox{background:var(--warn-soft);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+/* Auswertung */
+.result{border:2px solid var(--accent)}
+.score{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
+.big{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,8vw,3.4rem);line-height:1}
+.big small{font-size:.45em;color:var(--muted);font-weight:700}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 4.5em;gap:10px;align-items:center}
+.bar .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .fill{height:100%;border-radius:7px}
+.bar .val{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.bar{grid-template-columns:1fr 3.8em}.bar .track{grid-column:1/-1;grid-row:2}}
+.fbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fbcol{border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.fbcol.good{background:var(--ok-soft)} .fbcol.todo{background:var(--bad-soft)}
+.fbcol ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.fbcol h3{font-size:1.05rem}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.75rem;padding:2px 8px;border-radius:20px;border:1px solid currentColor;margin-left:6px;white-space:nowrap}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Lehrermodus */
+:root{--student:#1d4ed8;--student-soft:#e3eaff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--student:#8fb3ff;--student-soft:#1b2a4d}}
+:root[data-theme="dark"]{--student:#8fb3ff;--student-soft:#1b2a4d}
+header .wrap.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header .wrap.head>div{display:grid;gap:4px;min-width:0}
+#teacherBtn{flex:none;font-size:.9rem}
+input[type=password],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.loginrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+input:disabled,select:disabled{opacity:1;cursor:default}
+.stud,input.stud,select.stud{color:var(--student)!important;-webkit-text-fill-color:var(--student);font-weight:700}
+input.stud,select.stud{border:2px solid var(--student);background:var(--student-soft)}
+.opts label.chosen{color:var(--student);font-weight:700;outline:2px solid var(--student);outline-offset:1px}
+.opts label.chosen input{accent-color:var(--student)}
+.studtag{margin-left:auto;font-family:var(--f-mono);font-size:.72rem;padding:1px 8px;border-radius:20px;background:var(--student);color:var(--surface);align-self:center;white-space:nowrap}
+.ptsedit{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.85rem;white-space:nowrap}
+.ptsedit input{width:8ch;padding:4px 6px;text-align:right;font-family:var(--f-mono)}
+.detailwrap{display:grid;gap:28px}
+.legend{font-size:.9rem;color:var(--muted)}
+.gradebox{font-family:var(--f-display);font-size:1.4rem;border:2px solid var(--accent);border-radius:12px;padding:6px 16px}
+.gradebox b{font-size:2rem;color:var(--accent)}
+.lockinfo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.keygrid{display:grid;gap:8px}
+.keyrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.keyrow .note{font-family:var(--f-display);font-weight:700;min-width:4.5em}
+.keyrow input{width:9ch;text-align:right;font-family:var(--f-mono)}
+.tablewrap{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;font-size:.95rem}
+table.list th,table.list td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.list th{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+table.list td.num{font-family:var(--f-mono);white-space:nowrap}
+table.list td.actions{text-align:right;white-space:nowrap}
+table.list td.actions button+button{margin-left:6px}
+table.list td.actions button{padding:5px 10px;font-size:.9rem}
+button.danger{border-color:var(--bad);color:var(--bad)}
+#printList{display:none}
+#printList h1{font-size:18pt;margin:0 0 4pt}
+#printList table{width:100%;border-collapse:collapse;margin-top:10pt}
+#printList th,#printList td{border:1px solid #888;padding:5pt 8pt;text-align:left;font-size:11pt}
+#printList td.n{font-family:var(--f-mono);white-space:nowrap}
+.fig{max-width:100%;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block}
+.stepsbox{background:var(--accent-soft);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.stepsbox h3{margin:0}
+.stepsbox ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.dropzone{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:14px}
+.dropzone.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip.warnchip{color:var(--bad)}
+.printhint{font-size:.85rem}
+@media print{
+  @page{margin:14mm}
+  :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#444;--line:#bbb;--student:#1d4ed8;--student-soft:#e3eaff;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:11pt}
+  .submitbar,#teacherBtn,.noprint,#warn{display:none!important}
+  header{border:0}
+  .card,.q{break-inside:avoid;box-shadow:none}
+  main .wrap{padding-block:8pt;gap:12pt}
+  .detailwrap{gap:12pt}
+  body.pl header,body.pl main{display:none!important}
+  body.pl #printList{display:block!important}
+}
+#copyArea{width:100%;font-family:var(--f-mono);font-size:.85rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <div class="eyebrow">Druckwerkstatt</div>
+      <h1>Test: Auftrieb und Druckeinheiten</h1>
+      <div class="muted" id="meta">16 Aufgaben · 22 Punkte · Themen: Druckeinheiten umrechnen, Auftrieb, Holzkugel</div>
+    </div>
+    <button type="button" id="teacherBtn">Lehrkraft</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="card" id="locked" hidden>
+    <div class="eyebrow">Abgegeben</div>
+    <h2 id="lockedTitle">Dein Test ist abgegeben</h2>
+    <p style="margin:0" id="lockedText"></p>
+    <div class="stepsbox" id="teamsSteps">
+      <h3>Jetzt noch in Teams abgeben</h3>
+      <ol>
+        <li>Deine Abgabe wurde als Datei <b id="fileName"></b> gespeichert. Am iPad findest du sie in der App <b>Dateien</b> im Ordner <b>Downloads</b>. Falls Safari fragt, tippe auf <b>„Laden“</b>.</li>
+        <li>Öffne die Aufgabe in Teams. Tippe auf <b>„+ Arbeit hinzufügen“</b>, dann auf <b>„Von diesem Gerät hochladen“</b> bzw. <b>„Durchsuchen“</b>, und wähle genau diese Datei aus.</li>
+        <li>Klicke in Teams auf <b>„Abgeben“</b>. Erst dann ist dein Test bei deiner Lehrkraft.</li>
+      </ol>
+      <div class="row"><button type="button" class="primary" id="resave">Abgabe-Datei noch einmal speichern</button><span class="muted" id="resaveMsg"></span></div>
+    </div>
+    <p class="muted" style="margin:0">Deine Antworten können nicht mehr geändert werden. Weiter unten siehst du deine Verbesserung.</p>
+  </section>
+
+  <section class="detailwrap" id="studres" hidden>
+    <div class="card result" id="studHead"></div>
+    <div id="studReview"></div>
+  </section>
+
+  <section class="card" id="login" hidden>
+    <h2>Lehrkraft-Zugang</h2>
+    <form id="loginForm" class="loginrow">
+      <div class="field"><label for="pw">Passwort</label><input type="password" id="pw" autocomplete="off"></div>
+      <button class="primary" type="submit">Anmelden</button>
+      <button type="button" id="loginCancel">Abbrechen</button>
+    </form>
+    <p class="fb no" id="pwErr" hidden>Das Passwort stimmt nicht.</p>
+  </section>
+
+  <section class="card" id="teacher" hidden>
+    <div class="row" style="justify-content:space-between"><h2>Lehrerbereich</h2><button type="button" id="logout">Lehrermodus beenden</button></div>
+    <div class="lockinfo" id="lockInfo"></div>
+    <h3>Abgaben aus Teams laden</h3>
+    <p class="muted" style="margin:0">Laden Sie die Abgabe-Dateien aus Teams herunter und wählen Sie sie hier aus oder ziehen Sie sie auf dieses Feld. Mehrere Dateien auf einmal sind möglich.</p>
+    <div class="dropzone" id="dropzone"><input type="file" id="importFiles" accept=".html,.htm,text/html" multiple><span class="muted" id="importMsg">Noch keine Dateien geladen.</span></div>
+    <h3>Notenschlüssel</h3>
+    <p class="muted" style="margin:0">Gilt für alle Abgaben auf diesem Gerät. Höchstpunktzahl: 22.</p>
+    <div class="keygrid" id="keyGrid"></div>
+    <p class="warnbox" id="keyWarn" hidden style="margin:0">Die Mindestpunktzahlen müssen von Note 1 bis Note 5 kleiner werden.</p>
+    <div class="row"><button type="button" id="keyReset">Standardschlüssel wiederherstellen</button></div>
+    <h3>Abgaben auf diesem Gerät</h3>
+    <div class="tablewrap"><table class="list"><thead><tr><th>Name</th><th>Abgegeben</th><th>Punkte</th><th>Note</th><th></th></tr></thead><tbody id="subList"></tbody></table></div>
+    <div class="row"><button type="button" class="primary" id="printListBtn">Abgabeliste drucken</button><button type="button" id="copyList">Notenliste kopieren</button><button type="button" id="clearList">Liste leeren</button><span class="muted" id="copyMsg"></span></div>
+    <p class="muted printhint" style="margin:0">Drucken funktioniert, wenn der Test direkt im Browser geöffnet ist (als Datei oder über GitHub Pages). In der Claude-Vorschau ist der Druckdialog gesperrt.</p>
+    <textarea id="copyArea" rows="6" hidden aria-label="Notenliste zum Kopieren"></textarea>
+  </section>
+
+  <section class="detailwrap" id="detail" hidden>
+    <div class="card result" id="detailHead"></div>
+    <div id="review"></div>
+  </section>
+
+  <section class="card intro" id="intro">
+    <h2>Bevor du startest</h2>
+    <ul>
+      <li>Es gibt drei Aufgabenarten: <b>Auswahl</b> (eine Antwort richtig), <b>Zuordnung</b> und <b>Rechnung</b>.</li>
+      <li>Rechne mit <b>g = 9,81 N/kg</b> und ρ<sub>Wasser</sub> = 1000 kg/m³ = 1,00 g/cm³. Taschenrechner und Heft sind erlaubt.</li>
+      <li>Bei Rechnungen zählt auch die <b>Anzahl der gültigen Ziffern</b>. Richtiger Wert mit falscher Genauigkeit gibt Punktabzug. Zehnerpotenzen schreibst du so: <code>3,4·10^4</code>.</li>
+      <li>Nach der Abgabe siehst du sofort deine <b>Verbesserung</b>: die richtigen Lösungen mit Erklärung oder Rechenweg, deine Punkte und deine Note.</li>
+      <li>Deine Eingaben werden zwischengespeichert. Wenn du den Test im selben Browser wieder öffnest, sind sie noch da.</li>
+    </ul>
+    <div class="stepsbox">
+      <h3>So gibst du ab</h3>
+      <ol>
+        <li>Bearbeite alle Aufgaben und drücke unten auf <b>„Test abgeben“</b>. Danach kannst du nichts mehr ändern.</li>
+        <li>Der Browser speichert eine <b>Abgabe-Datei</b> mit deinem Namen. Am iPad tippst du auf <b>„Laden“</b>. Die Datei liegt dann in der App <b>Dateien</b> im Ordner <b>Downloads</b>.</li>
+        <li>Lade diese Abgabe-Datei in Teams bei der Aufgabe hoch und klicke dort auf <b>„Abgeben“</b>.</li>
+      </ol>
+    </div>
+    <div class="field"><label for="name">Dein Name</label><input type="text" id="name" autocomplete="name" placeholder="Vorname Nachname"></div>
+  </section>
+
+  <div id="quiz"></div>
+</div>
+</main>
+
+<div id="printList"></div>
+
+<div class="submitbar" id="submitbar">
+  <div class="wrap">
+    <div class="progress" id="progress"></div>
+    <div class="row"><button type="button" class="primary" id="submit">Test abgeben</button></div>
+  </div>
+</div>
+
+<script type="application/json" id="abgabe">null</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const SRC = '<!doctype html>\n' + document.documentElement.outerHTML;
+let EMB = null; try { EMB = JSON.parse($('abgabe').textContent); } catch(e){}
+const BASE = 'https://wglang78.github.io/Druck/';
+const TOPICS = {
+  einh:  {name:'Druckeinheiten umrechnen', link:BASE+'#ueben', tab:'Umrechnen üben'},
+  auf:   {name:'Auftrieb', link:BASE+'#modell', tab:'Modell'},
+  kugel: {name:'Aufgabe: die Holzkugel', link:BASE+'#modell', tab:'Modell'},
+};
+const G = 9.81;
+const FIG_KUGEL = `<svg viewBox="0 0 320 190" width="320" role="img" aria-label="Holzkugel wird mit einem Stab unter Wasser gedrückt"><defs><marker id="kf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gauge)"/></marker></defs><rect x="40" y="46" width="240" height="132" fill="var(--accent-soft)"/><path d="M40 26V178H280V26" fill="none" stroke="var(--muted)" stroke-width="2.5"/><line x1="40" y1="46" x2="280" y2="46" stroke="var(--accent)" stroke-width="2"/><line x1="160" y1="8" x2="160" y2="72" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="112" r="40" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"/><path d="M178 40V66" stroke="var(--gauge)" stroke-width="3" marker-end="url(#kf)"/><text x="186" y="34" font-size="13" font-weight="700" fill="var(--ink)">F = 1,0 N</text><text x="160" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Holz</text><text x="270" y="170" text-anchor="end" font-size="12" fill="var(--muted)">Wasser</text><text x="208" y="150" font-size="13" font-weight="700" fill="var(--ink)">V = 400 cm³</text></svg>`;
+
+/* ---------- Aufgaben ---------- */
+const Q = [
+  // Druckeinheiten umrechnen
+  {topic:'einh', type:'match', pts:2, skill:'Beziehungen zwischen den Druckeinheiten',
+   text:'Ordne jeder Angabe den gleich großen Druck zu.',
+   pairs:[['1 bar','1000 mbar'],['1 hPa','100 Pa'],['1 mbar','1 hPa'],['100 000 Pa','1 bar']], extra:['10 Pa'],
+   expl:'1 bar = 1000 mbar = 1000 hPa = 100 000 Pa. Außerdem gilt 1 hPa = 1 mbar = 100 Pa.'},
+  {topic:'einh', type:'calc', exact:true, pts:1, skill:'bar in hPa umrechnen',
+   text:'Rechne um: 2,5 bar = ? hPa', lbl:'2,5 bar =', units:{'hPa':1}, c:2500,
+   show:'2,5 bar · 1000 = 2500 hPa',
+   diag:[[250,'Von bar nach hPa rechnest du mal <b>1000</b>, nicht mal 100.'],[0.0025,'Falsche Richtung: Von bar nach hPa wird die Zahl größer.']]},
+  {topic:'einh', type:'calc', exact:true, pts:1, skill:'hPa in Pa umrechnen',
+   text:'Rechne um: 850 hPa = ? Pa', lbl:'850 hPa =', units:{'Pa':1}, c:85000,
+   show:'850 hPa · 100 = 85 000 Pa',
+   diag:[[850000,'1 hPa = 100 Pa. Du rechnest mal <b>100</b>, nicht mal 1000.'],[8.5,'Falsche Richtung: Von hPa nach Pa wird die Zahl größer.']]},
+  {topic:'einh', type:'calc', exact:true, pts:1, skill:'Pa in bar umrechnen',
+   text:'Rechne um: 45 000 Pa = ? bar', lbl:'45 000 Pa =', units:{'bar':1}, c:0.45,
+   show:'45 000 Pa : 100 000 = 0,45 bar',
+   diag:[[450,'Das sind hPa. Für bar teilst du noch durch 1000.'],[4.5,'1 bar = 100 000 Pa. Du musst durch 100 000 teilen.'],[0.045,'1 bar = 100 000 Pa. Du musst durch 100 000 teilen.']]},
+  {topic:'einh', type:'mc', pts:1, skill:'Druckangaben in verschiedenen Einheiten vergleichen',
+   text:'Welcher Druck ist am größten?',
+   opts:['0,9 bar','950 hPa','92 000 Pa','1100 mbar'], ans:3,
+   expl:'In Pa umgerechnet: 0,9 bar = 90 000 Pa, 950 hPa = 95 000 Pa, 92 000 Pa, 1100 mbar = 110 000 Pa.'},
+  // Auftrieb
+  {topic:'auf', type:'mc', pts:1, skill:'Archimedisches Prinzip',
+   text:'Die Auftriebskraft auf einen Körper in einer Flüssigkeit ist genauso groß wie …',
+   opts:['die Gewichtskraft des Körpers.','die Gewichtskraft der vom Körper verdrängten Flüssigkeit.','die Masse der Flüssigkeit im Gefäß.','der Druck am Boden des Gefäßes.'], ans:1,
+   expl:'Prinzip des Archimedes: F<sub>A</sub> ist so groß wie die Gewichtskraft der verdrängten Flüssigkeit, F<sub>A</sub> = ρ<sub>Fl</sub> · V · g.'},
+  {topic:'auf', type:'mc', pts:1, skill:'Ursache des Auftriebs',
+   text:'Warum wird ein Körper in einer Flüssigkeit nach oben gedrückt?',
+   opts:['Weil die Flüssigkeit an der Unterseite des Körpers stärker drückt als an der Oberseite.','Weil Flüssigkeiten leichter sind als feste Körper.','Weil die Flüssigkeit an den Seiten nach oben fließt.','Weil der Luftdruck den Körper nach oben zieht.'], ans:0,
+   expl:'Die Unterseite liegt tiefer als die Oberseite. Dort ist der Druck der Flüssigkeit größer, deshalb ist die Kraft nach oben größer als die Kraft nach unten.'},
+  {topic:'auf', type:'calc', pts:2, skill:'Auftrieb aus Kraftmesser-Werten bestimmen',
+   text:'Ein Körper hängt an einem Kraftmesser. In Luft zeigt dieser 4,8 N, ganz in Wasser getaucht nur noch 3,2 N. Wie groß ist die Auftriebskraft?',
+   lbl:'F<sub>A</sub> =', units:{'N':1}, c:1.6, sig:2,
+   show:'F<sub>A</sub> = F<sub>G</sub> − F<sub>Wasser</sub> = 4,8 N − 3,2 N = 1,6 N',
+   diag:[[8.0,'Die Kräfte werden nicht addiert. F<sub>A</sub> ist der Unterschied der beiden Anzeigen.'],[3.2,'Das ist die Anzeige im Wasser. F<sub>A</sub> ist der Unterschied der beiden Anzeigen.']]},
+  {topic:'auf', type:'calc', pts:2, skill:'Auftriebskraft eines Steins berechnen',
+   text:'Ein Stein mit dem Volumen 250 cm³ wird vollständig in Wasser getaucht. Berechne die Auftriebskraft.',
+   lbl:'F<sub>A</sub> =', units:{'N':1,'mN':0.001}, c:0.25*G, sig:[2,3],
+   show:'Verdrängtes Wasser: 250 cm³ → 250 g = 0,250 kg. F<sub>A</sub> = 0,250 kg · 9,81 N/kg ≈ 2,5 N (2,45 N)',
+   diag:[[0.25,'Das ist die Masse des verdrängten Wassers in kg. Multipliziere noch mit g.'],[250*G,'Rechne 250 g in kg um: 0,250 kg.']]},
+  {topic:'auf', type:'match', pts:2, skill:'Sinken, Schweben, Steigen, Schwimmen',
+   text:'Ordne jeder Situation zu, was mit dem Körper im Wasser passiert.',
+   pairs:[['Die Gewichtskraft ist größer als die Auftriebskraft.','sinkt'],['Gewichtskraft und Auftriebskraft sind gleich groß, der Körper ist ganz untergetaucht.','schwebt'],['Ein Holzklotz (0,6 g/cm³) wird unter Wasser losgelassen.','steigt auf'],['Ein Holzklotz liegt ruhig an der Wasseroberfläche.','schwimmt']], extra:[],
+   expl:'F<sub>G</sub> > F<sub>A</sub>: sinkt · F<sub>G</sub> = F<sub>A</sub> (ganz untergetaucht): schwebt · F<sub>G</sub> < F<sub>A</sub>: steigt auf · an der Oberfläche taucht er nur so weit ein, dass F<sub>A</sub> = F<sub>G</sub>: schwimmt.'},
+  {topic:'auf', type:'mc', pts:1, skill:'Auftrieb und Dichte der Flüssigkeit',
+   text:'Derselbe Stein hängt einmal ganz in Wasser (1,00 g/cm³) und einmal ganz in Speiseöl (0,92 g/cm³). Wo ist die Auftriebskraft größer?',
+   opts:['Im Wasser, weil Wasser die größere Dichte hat.','Im Öl, weil Öl dickflüssiger ist.','In beiden gleich, weil der Stein gleich groß ist.','Im Öl, weil Öl auf dem Wasser schwimmt.'], ans:0,
+   expl:'F<sub>A</sub> = ρ<sub>Fl</sub> · V · g. Bei gleichem Volumen ist die Auftriebskraft in der Flüssigkeit mit der größeren Dichte größer.'},
+  {topic:'auf', type:'mc', pts:1, skill:'Eintauchtiefe in Süß- und Salzwasser',
+   text:'Ein Schiff fährt von einem Fluss (Süßwasser) aufs Meer (Salzwasser, größere Dichte). Was passiert?',
+   opts:['Es taucht tiefer ein.','Es taucht weniger tief ein.','Die Eintauchtiefe bleibt gleich.','Es geht unter.'], ans:1,
+   expl:'Salzwasser hat eine größere Dichte. Schon ein kleineres verdrängtes Volumen liefert genug Auftrieb für das Gewicht des Schiffs.'},
+  // Holzkugel
+  {topic:'kugel', type:'mc', pts:2, skill:'Kräfte am untergetauchten Körper vergleichen',
+   text:'Eine Holzkugel mit dem Volumen V = 400 cm³ muss mit einer Kraft F = 1,0 N nach unten gedrückt werden, damit sie vollständig unter Wasser bleibt.<br><b>a)</b> Entscheide begründet: Wie groß ist der Betrag der Auftriebskraft F<sub>A</sub> im Vergleich zur Gewichtskraft F<sub>G</sub> der Kugel?',
+   fig:FIG_KUGEL,
+   opts:['F<sub>A</sub> ist größer als F<sub>G</sub>, denn ohne die zusätzliche Kraft nach unten würde die Kugel aufsteigen.','F<sub>A</sub> ist kleiner als F<sub>G</sub>, denn die Kugel muss festgehalten werden.','F<sub>A</sub> ist genauso groß wie F<sub>G</sub>, denn die Kugel bleibt in Ruhe unter Wasser.','F<sub>A</sub> ist größer als F<sub>G</sub>, denn Holz hat eine größere Dichte als Wasser.'], ans:0,
+   expl:'Nach oben wirkt F<sub>A</sub>, nach unten wirken F<sub>G</sub> und F. Im Gleichgewicht gilt F<sub>A</sub> = F<sub>G</sub> + F. Also ist F<sub>A</sub> um 1,0 N größer als F<sub>G</sub>.'},
+  {topic:'kugel', type:'calc', pts:2, skill:'Auftriebskraft mit F<sub>A</sub> = ρ · V · g berechnen',
+   text:'<b>b)</b> Berechne den Betrag F<sub>A</sub> der Auftriebskraft auf die Holzkugel (V = 400 cm³, ganz unter Wasser).',
+   lbl:'F<sub>A</sub> =', units:{'N':1,'mN':0.001}, c:0.4*G, sig:[2,3],
+   show:'Verdrängtes Wasser: 400 cm³ → 400 g = 0,400 kg. F<sub>A</sub> = 0,400 kg · 9,81 N/kg ≈ 3,9 N',
+   diag:[[0.4,'Das ist die Masse des verdrängten Wassers in kg. Multipliziere noch mit g.'],[400*G,'Rechne die Masse des verdrängten Wassers in kg um: 400 g = 0,400 kg.'],[0.004*G,'400 cm³ Wasser haben die Masse 400 g = 0,400 kg.']]},
+  {topic:'kugel', type:'calc', pts:1, skill:'Gewichtskraft aus F<sub>A</sub> = F<sub>G</sub> + F bestimmen',
+   text:'<b>c)</b> Berechne den Betrag F<sub>G</sub> der Gewichtskraft der Holzkugel.',
+   lbl:'F<sub>G</sub> =', units:{'N':1,'mN':0.001}, c:0.4*G - 1, c2:2.9, sig:[2,3],
+   show:'F<sub>A</sub> = F<sub>G</sub> + F → F<sub>G</sub> = F<sub>A</sub> − F = 3,9 N − 1,0 N ≈ 2,9 N',
+   diag:[[0.4*G + 1,'Die Kraft F drückt in dieselbe Richtung wie F<sub>G</sub>. Deshalb gilt F<sub>G</sub> = F<sub>A</sub> − F.'],[4.9,'Die Kraft F drückt in dieselbe Richtung wie F<sub>G</sub>. Deshalb gilt F<sub>G</sub> = F<sub>A</sub> − F.']]},
+  {topic:'kugel', type:'calc', pts:1, skill:'Masse aus der Gewichtskraft berechnen',
+   text:'<b>c)</b> Berechne die Masse m der Holzkugel.',
+   lbl:'m =', units:{'kg':1,'g':0.001}, c:(0.4*G - 1)/G, c2:2.9/G, sig:[2,3],
+   show:'m = F<sub>G</sub> : g = 2,9 N : 9,81 N/kg ≈ 0,30 kg = 300 g',
+   diag:[[(0.4*G - 1)*G,'Die Masse erhältst du durch <b>Teilen</b>: m = F<sub>G</sub> : g.'],[0.4,'Das ist die Masse des verdrängten Wassers, nicht die der Kugel.'],[(0.4*G + 1)/G,'Prüfe F<sub>G</sub>: Es gilt F<sub>G</sub> = F<sub>A</sub> − F.']]},
+];
+
+/* ---------- Hilfsfunktionen ---------- */
+const de = (x, d=3) => x.toLocaleString('de-DE', {maximumFractionDigits:d});
+function hash(s){ let h = 0; for (const c of s) h = (h*31 + c.charCodeAt(0)) | 0; return h; }
+const shuffleStable = (arr, seed) => arr.map((v,i) => [v, hash(seed+':'+i+':'+v)]).sort((a,b) => a[1]-b[1]).map(x => x[0]);
+function parseNum(s){
+  s = String(s).trim().replace(/\s| | /g,'');
+  if (!s) return NaN;
+  if (s.includes(',')) s = s.replace(/\./g,'').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
+  return Number(s);
+}
+function parseSci(str){
+  let t = String(str).trim();
+  const sup = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, ch => sup[ch]);
+  const m = t.match(/^(.+?)\s*[·×xX*⋅]\s*10\s*\^?\s*(-?\d+)$/);
+  if (m) return parseNum(m[1]) * Math.pow(10, +m[2]);
+  const e = t.replace(',', '.').match(/^(-?\d+(\.\d+)?)e(-?\d+)$/i);
+  if (e) return Number(e[1]) * Math.pow(10, +e[3]);
+  return parseNum(t);
+}
+function sigDigits(str){
+  let t = String(str).trim().replace(/\s/g,'');
+  const m = t.match(/^(.+?)[·×xX*⋅]10/); if (m) t = m[1];
+  t = t.replace(/e.*$/i,'').replace(/^[-+]/,'').replace(/^[0,\.]+/,'');
+  return t.replace(/[,\.]/g,'').length;
+}
+const near = (x, y, tol) => Math.abs(x-y) <= tol*Math.max(Math.abs(y), 1e-12);
+const roundSig = (x, n) => Number((x*(1+1e-12)).toPrecision(n));
+
+/* ---------- Lehrermodus, Speicher ---------- */
+const PASS_SHA = '728dfcf365308d653fb43d6ea8cabd362d6d72889c7840131f69055c1210dee8', PASS_H32 = -1868603060;
+const MAX = Q.reduce((a,q) => a+q.pts, 0);
+const DEFAULT_KEY = {1:Math.round(MAX*0.85*2)/2, 2:Math.round(MAX*0.70*2)/2, 3:Math.round(MAX*0.55*2)/2, 4:Math.round(MAX*0.40*2)/2, 5:Math.round(MAX*0.20*2)/2};
+const LS_SUBS = 'auftriebTest.abgaben', LS_LOCK = 'auftriebTest.sperre', LS_KEY = 'auftriebTest.notenschluessel', LS_DRAFT = 'auftriebTest.entwurf';
+const SALT = 'Auftrieb-RSEBS-2026';
+const mem = {};
+function load(k, d){ try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch(e){} return k in mem ? mem[k] : d; }
+function store(k, v){ mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+let subs = load(LS_SUBS, []), lock = load(LS_LOCK, null), gradeKey = Object.assign({}, DEFAULT_KEY, load(LS_KEY, {}));
+let teacher = false;
+if (!Array.isArray(subs)) subs = [];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => new Date(iso).toLocaleString('de-DE', {dateStyle:'medium', timeStyle:'short'});
+const SECTIONS = ['locked','studres','login','teacher','detail','intro','quiz','submitbar'];
+function show(...ids){ for (const s of SECTIONS) $(s).hidden = !ids.includes(s); window.scrollTo({top:0}); }
+
+/* ---------- Aufbau ---------- */
+const TYPE = {mc:'Auswahl', match:'Zuordnung', calc:'Rechnung'};
+function renderQuiz(el, P, review){
+  let html = '', n = 0;
+  for (const [tk, T] of Object.entries(TOPICS)){
+    const qs = Q.filter(q => q.topic === tk);
+    html += `<section class="topic"><div class="topic-head"><h2>${T.name}</h2><span class="pts">${qs.reduce((a,q)=>a+q.pts,0)} Punkte</span></div>`;
+    for (const q of qs){
+      const i = Q.indexOf(q); q.i = i; q.n = ++n;
+      const ptsHtml = review === 'view'
+        ? `<span class="pts" id="${P}pts${i}"></span>`
+        : review
+        ? `<span class="ptsedit"><label for="${P}pe${i}">Punkte</label><input type="number" id="${P}pe${i}" min="0" max="${q.pts}" step="0.5"><span>/ ${q.pts}</span></span>`
+        : `<span class="pts">${q.pts} ${q.pts===1?'Punkt':'Punkte'}</span>`;
+      html += `<article class="q" id="${P}q${i}"><div class="qhead"><div><span class="qnum">${q.n}.</span> <span class="qtype">${q.exact ? 'Umrechnung' : TYPE[q.type]}</span></div>${ptsHtml}</div><p class="qtext">${q.text}</p>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}`;
+      if (q.type === 'mc'){
+        const order = shuffleStable(q.opts.map((_,k)=>k), 'mc'+i);
+        html += `<div class="opts" role="radiogroup">${order.map(k => `<label id="${P}o${i}_${k}"><input type="radio" name="${P}r${i}" value="${k}"><span>${q.opts[k]}</span></label>`).join('')}</div>`;
+      } else if (q.type === 'match'){
+        const rights = shuffleStable(q.pairs.map(p=>p[1]).concat(q.extra||[]), 'm'+i);
+        html += `<div class="match">${q.pairs.map(([l],k) => `<div class="mrow" id="${P}m${i}_${k}"><label for="${P}s${i}_${k}">${l}</label><select id="${P}s${i}_${k}"><option value="">– bitte wählen –</option>${rights.map(r=>`<option>${r}</option>`).join('')}</select></div>`).join('')}</div>`;
+      } else {
+        const keys = Object.keys(q.units);
+        html += `<div class="calc"><label for="${P}c${i}">${q.lbl}</label><input type="text" inputmode="decimal" id="${P}c${i}" autocomplete="off">` +
+          (keys.length>1 ? `<select id="${P}u${i}" aria-label="Einheit">${keys.map(k=>`<option>${k}</option>`).join('')}</select>` : `<span>${keys[0]}</span>`) + `</div>`;
+      }
+      html += `<div id="${P}fb${i}"></div></article>`;
+    }
+    html += `</section>`;
+  }
+  el.innerHTML = html;
+}
+function collect(){
+  return Q.map((q,i) => {
+    if (q.type==='mc'){ const c = document.querySelector(`input[name="r${i}"]:checked`); return c ? +c.value : null; }
+    if (q.type==='match') return q.pairs.map((_,k) => $(`s${i}_${k}`).value);
+    const u = $(`u${i}`); return {raw: $(`c${i}`).value, unit: u ? u.value : Object.keys(q.units)[0]};
+  });
+}
+const isAnswered = (q, a) => q.type==='mc' ? a != null : q.type==='match' ? a.every(Boolean) : a.raw.trim() !== '';
+function progress(){
+  if (!$('c'+Q.findIndex(q=>q.type==='calc'))) return;
+  const a = collect();
+  $('progress').innerHTML = `Beantwortet: <b>${Q.filter((q,i)=>isAnswered(q,a[i])).length}</b> von ${Q.length}`;
+}
+
+/* ---------- Korrektur (automatisch) ---------- */
+function grade(q, a){
+  if (q.type==='mc'){
+    const ok = a === q.ans;
+    return {got: ok ? q.pts : 0, msg: ok ? '<b>Richtig.</b> ' + q.expl : `<b>${a != null ? 'Falsch.' : 'Nicht beantwortet.'}</b> ${q.expl}`};
+  }
+  if (q.type==='match'){
+    const r = q.pairs.filter(([,rt],k) => a[k] === rt).length;
+    return {got: Math.round(q.pts * r / q.pairs.length * 2) / 2, msg: `<b>${r} von ${q.pairs.length} Zuordnungen richtig.</b> ${q.expl}`};
+  }
+  const raw = a.raw;
+  let v = parseSci(raw);
+  if (raw.trim()==='' || isNaN(v)) return {got:0, msg:`<b>${raw.trim()==='' ? 'Nicht beantwortet.' : 'Keine gültige Zahl.'}</b> Lösung: ${q.show}`};
+  v *= (q.units[a.unit] ?? 1);
+  const d = sigDigits(raw), cs = [q.c, q.c2].filter(x => x != null);
+  if (q.exact){
+    if (near(v, q.c, 1e-9)) return {got:q.pts, msg:`<b>Richtig.</b> ${q.show}`};
+    for (const [val, m] of (q.diag||[])) if (near(v, val, 1e-6)) return {got:0, hint:m, msg:`<b>Falsch.</b> ${m}<br>Lösung: ${q.show}`};
+    return {got:0, msg:`<b>Falsch.</b> Lösung: ${q.show}`};
+  }
+  const sigs = [].concat(q.sig);
+  if (sigs.includes(d) && cs.some(c => near(v, roundSig(c, d), 1e-6))) return {got:q.pts, msg:`<b>Richtig.</b> ${q.show}`};
+  if (cs.some(c => near(v, c, 0.03))){
+    const sg = sigs.join(' oder '), why = d > Math.max(...sigs) ? `zu viele gültige Ziffern (${d} statt ${sg})` : d < Math.min(...sigs) ? `zu stark gerundet (${d} statt ${sg} gültige Ziffern)` : 'in der letzten Stelle falsch gerundet';
+    return {got:Math.max(0, q.pts - (q.pts > 1 ? 1 : 0.5)), sigIssue:true, msg:`<b>Richtig gerechnet, aber ${why}.</b> ${q.show}`};
+  }
+  for (const [val, m] of (q.diag||[])) if (near(v, val, 0.03)) return {got:0, hint:m, msg:`<b>Falsch.</b> ${m}<br>Lösung: ${q.show}`};
+  return {got:0, msg:`<b>Falsch.</b> Lösung: ${q.show}`};
+}
+
+/* ---------- Abgabe-Dateien ---------- */
+const sigOf = s => hash(SALT + JSON.stringify([s.name, s.at, s.answers]));
+const intact = s => s.sig === sigOf(s);
+const slug = n => n.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'') || 'Abgabe';
+const fileNameOf = s => `Test_Auftrieb_${slug(s.name)}.html`;
+function makeFile(s){
+  const json = JSON.stringify({id:s.id, name:s.name, at:s.at, answers:s.answers, sig:s.sig}).replace(/</g, '\\u003c');
+  return SRC.replace(/<script type="application\/json" id="abgabe">[\s\S]*?<\/script>/, () => `<script type="application/json" id="abgabe">${json}<\/script>`);
+}
+async function saveFile(filename, text){
+  const blob = new Blob([text], {type:'text/html'});
+  try {
+    if (window.claude && window.claude.use){ const dl = await window.claude.use('downloads'); if (dl){ await dl.save({filename, data: blob}); return true; } }
+  } catch(e){ return false; }
+  try {
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    return true;
+  } catch(e){ return false; }
+}
+function fillAnswers(P, answers){
+  Q.forEach((q,i) => {
+    const a = answers[i]; if (a == null) return;
+    if (q.type==='mc'){ const inp = document.querySelector(`input[name="${P}r${i}"][value="${a}"]`); if (inp) inp.checked = true; }
+    else if (q.type==='match') q.pairs.forEach((_,k) => { const sel = $(`${P}s${i}_${k}`); if (sel && a[k] != null) sel.value = a[k]; });
+    else { const c = $(`${P}c${i}`); if (c) c.value = a.raw || ''; const u = $(`${P}u${i}`); if (u && a.unit) u.value = a.unit; }
+  });
+}
+function saveDraft(){ if ($('quiz').innerHTML) store(LS_DRAFT, {name: $('name').value, answers: collect()}); }
+
+/* ---------- Schüleransicht ---------- */
+function showStudent(){
+  $('name').value = ''; $('name').disabled = false;
+  renderQuiz($('quiz'), '', false);
+  const d = load(LS_DRAFT, null);
+  if (d && Array.isArray(d.answers) && d.answers.length === Q.length){ try { $('name').value = d.name || ''; fillAnswers('', d.answers); } catch(e){} }
+  progress();
+  show('intro','quiz','submitbar');
+}
+function showLocked(){
+  const s = EMB || subs.find(x => x.id === lock);
+  if (EMB){
+    $('lockedTitle').textContent = 'Abgegebener Test';
+    $('lockedText').textContent = `Diese Datei enthält die Abgabe von ${EMB.name} vom ${fmt(EMB.at)}. Sie kann nicht mehr bearbeitet werden.`;
+    $('teamsSteps').hidden = true;
+  } else {
+    $('lockedTitle').textContent = 'Dein Test ist abgegeben';
+    $('lockedText').textContent = s ? `Abgegeben von ${s.name} am ${fmt(s.at)}.` : 'Der Test wurde auf diesem Gerät bereits abgegeben.';
+    $('teamsSteps').hidden = !s;
+    if (s) $('fileName').textContent = fileNameOf(s);
+  }
+  $('quiz').innerHTML = '';
+  const w = $('warn'); if (w) w.remove();
+  if (!s || !Array.isArray(s.answers)) return show('locked');
+  const v = Object.assign({}, s, {over: s.over || {}, auto: Q.map((q,i) => grade(q, s.answers[i]).got)});
+  renderQuiz($('studReview'), 'S', 'view');
+  applyReview(v, 'S', false);
+  $('studHead').innerHTML = `<div class="eyebrow">${EMB ? 'Verbesserung' : 'Deine Verbesserung'}</div><h2>Ergebnis von ${esc(v.name)}</h2>` + summaryHtml(v, 'S', EMB ? 'Das kann sie / er schon gut' : 'Das kannst du schon gut', EMB ? 'Hier besteht Nachholbedarf' : 'Das solltest du noch üben')
+    + `<p class="legend" style="margin:0"><span class="stud">Blau</span> = ${EMB ? 'Eingabe' : 'deine Eingabe'} · grün umrandet = richtige Lösung</p><p class="muted" style="margin:0">Unter jeder Aufgabe stehen die richtige Lösung und eine Erklärung oder der Rechenweg. Die Note ist vorläufig: Deine Lehrkraft kann die Bewertung noch anpassen.</p>`;
+  show('locked','studres');
+}
+$('resave').onclick = async () => {
+  const s = subs.find(x => x.id === lock); if (!s) return;
+  const ok = await saveFile(fileNameOf(s), makeFile(s));
+  $('resaveMsg').textContent = ok ? 'Gespeichert. Schau im Ordner Downloads nach.' : 'Speichern hat nicht geklappt. Bitte sag deiner Lehrkraft Bescheid.';
+};
+function trySubmit(){
+  const a = collect(), name = $('name').value.trim();
+  const open = Q.filter((q,i) => !isAnswered(q, a[i]));
+  const old = $('warn'); if (old) old.remove();
+  const box = document.createElement('div');
+  box.className = 'warnbox'; box.id = 'warn';
+  box.style.cssText = 'max-width:868px;margin:10px auto 0';
+  const msg = !name ? '<b>Bitte trage oben deinen Namen ein.</b>'
+    : (open.length ? `Du hast noch <b>${open.length}</b> ${open.length===1?'Aufgabe':'Aufgaben'} nicht beantwortet (Nr. ${open.map(q=>q.n).join(', ')}). ` : 'Du hast alle Aufgaben beantwortet. ') + '<b>Nach der Abgabe kannst du nichts mehr ändern.</b>';
+  box.innerHTML = `<div>${msg}</div><div class="row"><button type="button" id="back">Weiter bearbeiten</button>${name ? '<button type="button" class="primary" id="final">Endgültig abgeben</button>' : ''}</div>`;
+  $('submitbar').querySelector('.wrap').after(box);
+  $('back').onclick = () => { box.remove(); if (!name) { $('name').scrollIntoView({behavior:'smooth', block:'center'}); $('name').focus(); } else if (open[0]) $('q'+open[0].i).scrollIntoView({behavior:'smooth', block:'center'}); };
+  if (name) $('final').onclick = () => { box.remove(); doSubmit(collect(), name); };
+}
+function doSubmit(a, name){
+  const sub = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), name, at: new Date().toISOString(), answers: a, auto: Q.map((q,i) => grade(q, a[i]).got), over: {}};
+  sub.sig = sigOf(sub);
+  subs.push(sub); store(LS_SUBS, subs);
+  lock = sub.id; store(LS_LOCK, lock);
+  store(LS_DRAFT, null);
+  saveFile(fileNameOf(sub), makeFile(sub));
+  showLocked();
+}
+
+/* ---------- Anmeldung ---------- */
+async function checkPw(pw){
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('') === PASS_SHA;
+  } catch(e){ return hash(pw) === PASS_H32; }
+}
+$('teacherBtn').onclick = () => {
+  if (teacher) return showTeacher();
+  $('pw').value = ''; $('pwErr').hidden = true;
+  const w = $('warn'); if (w) w.remove();
+  show('login'); $('pw').focus();
+};
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (await checkPw($('pw').value)) {
+    if (EMB && EMB.id && !subs.some(x => x.id === EMB.id)){ addSub(EMB); store(LS_SUBS, subs); }
+    teacher = true; $('teacherBtn').textContent = 'Lehrerbereich'; showTeacher(); }
+  else { $('pwErr').hidden = false; $('pw').select(); }
+});
+$('loginCancel').onclick = () => leaveTeacher();
+function leaveTeacher(){
+  if (EMB || lock) return showLocked();
+  if (!$('quiz').innerHTML) return showStudent();
+  show('intro','quiz','submitbar');
+}
+$('logout').onclick = () => { teacher = false; $('teacherBtn').textContent = 'Lehrkraft'; leaveTeacher(); };
+
+/* ---------- Lehrerbereich ---------- */
+const eff = (s, i) => s.over[i] != null ? s.over[i] : s.auto[i];
+const total = s => Q.reduce((a,q,i) => a + eff(s,i), 0);
+function gradeFor(p){ for (let g = 1; g <= 5; g++) if (p >= gradeKey[g]) return g; return 6; }
+function showTeacher(){ renderKey(); renderList(); renderLockInfo(); show('teacher'); }
+function renderLockInfo(){
+  const s = subs.find(x => x.id === lock);
+  $('lockInfo').innerHTML = lock
+    ? `<span>Das Gerät ist gesperrt${s ? ` nach der Abgabe von <b>${esc(s.name)}</b>` : ''}.</span><button type="button" class="primary" id="unlock">Test für die nächste Person freigeben</button>`
+    : '<span>Der Test ist freigegeben. Die nächste Person kann ihn bearbeiten, sobald Sie den Lehrermodus beenden.</span>';
+  if (EMB) { $('lockInfo').innerHTML = `<span>Diese Datei ist die Abgabe von <b>${esc(EMB.name)}</b>. Sie wurde in die Liste übernommen.</span>`; return; }
+  if (lock) $('unlock').onclick = () => { lock = null; store(LS_LOCK, null); store(LS_DRAFT, null); $('quiz').innerHTML = ''; renderLockInfo(); renderList(); };
+}
+function renderKey(){
+  $('keyGrid').innerHTML = [1,2,3,4,5].map(g => `<label class="keyrow" for="k${g}"><span class="note">Note ${g}</span><span>ab</span><input type="number" id="k${g}" min="0" max="${MAX}" step="0.5" value="${gradeKey[g]}"><span>Punkten</span><span class="muted pct" id="kp${g}"></span></label>`).join('')
+    + `<div class="keyrow"><span class="note">Note 6</span><span id="k6txt"></span></div>`;
+  for (let g = 1; g <= 5; g++) $('k'+g).addEventListener('input', () => {
+    const v = parseFloat($('k'+g).value);
+    if (isNaN(v)) return;
+    gradeKey[g] = Math.max(0, Math.min(MAX, v)); store(LS_KEY, gradeKey);
+    keyTexts(); renderList();
+  });
+  keyTexts();
+}
+function keyTexts(){
+  for (let g = 1; g <= 5; g++) $('kp'+g).textContent = `(${de(gradeKey[g]/MAX*100,0)} %)`;
+  $('k6txt').textContent = `unter ${de(gradeKey[5],1)} Punkten`;
+  let ok = true; for (let g = 1; g < 5; g++) if (!(gradeKey[g] > gradeKey[g+1])) ok = false;
+  $('keyWarn').hidden = ok;
+}
+$('keyReset').onclick = () => { gradeKey = Object.assign({}, DEFAULT_KEY); store(LS_KEY, gradeKey); renderKey(); renderList(); };
+function renderList(){
+  const tb = $('subList');
+  if (!subs.length){ tb.innerHTML = '<tr><td colspan="5" class="muted">Noch keine Abgaben auf diesem Gerät.</td></tr>'; return; }
+  tb.innerHTML = subs.slice().reverse().map(s => {
+    const t = total(s), changed = Object.keys(s.over).length;
+    return `<tr><td>${esc(s.name)}${s.id === lock ? ' <span class="chip">aktuelle Abgabe</span>' : ''}${intact(s) ? '' : ' <span class="chip warnchip">Datei verändert?</span>'}</td><td>${fmt(s.at)}</td><td class="num">${de(t,1)} / ${MAX}${changed ? ' <span class="chip">geändert</span>' : ''}</td><td class="num"><b>${gradeFor(t)}</b></td><td class="actions"><button type="button" data-open="${s.id}">Ansehen</button><button type="button" data-del="${s.id}">Löschen</button></td></tr>`;
+  }).join('');
+}
+$('subList').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]');
+  if (o) return openDetail(o.dataset.open);
+  if (!d) return;
+  if (d.dataset.armed){
+    subs = subs.filter(s => s.id !== d.dataset.del); store(LS_SUBS, subs);
+    if (lock === d.dataset.del){ lock = null; store(LS_LOCK, null); $('quiz').innerHTML = ''; }
+    renderList(); renderLockInfo();
+  } else { d.dataset.armed = '1'; d.textContent = 'Wirklich löschen?'; d.classList.add('danger'); }
+});
+$('printListBtn').onclick = () => {
+  const rows = subs.slice().sort((a,b) => a.name.localeCompare(b.name, 'de')).map(s => `<tr><td>${esc(s.name)}</td><td class="n">${fmt(s.at)}</td><td class="n">${de(total(s),1)} / ${MAX}</td><td class="n"><b>${gradeFor(total(s))}</b></td></tr>`).join('');
+  const key = [1,2,3,4,5].map(g => `${g}: ab ${de(gradeKey[g],1)} P.`).join(' · ') + ` · 6: unter ${de(gradeKey[5],1)} P.`;
+  const avg = subs.length ? subs.reduce((a,s) => a + gradeFor(total(s)), 0) / subs.length : 0;
+  $('printList').innerHTML = `<h1>Abgabeliste: Test Auftrieb und Druckeinheiten</h1><div>Stand: ${fmt(new Date().toISOString())} · ${subs.length} Abgaben${subs.length ? ` · Notendurchschnitt ${de(avg,2)}` : ''}</div><div>Notenschlüssel: ${key}</div><table><thead><tr><th>Name</th><th>Abgabe</th><th>Punkte</th><th>Note</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Keine Abgaben</td></tr>'}</tbody></table>`;
+  document.body.classList.add('pl');
+  try { window.print(); } catch(e){}
+};
+addEventListener('afterprint', () => document.body.classList.remove('pl'));
+function addSub(raw){
+  const s = {id: String(raw.id), name: String(raw.name || 'Ohne Namen'), at: String(raw.at || new Date().toISOString()), answers: raw.answers, sig: raw.sig, over: {}};
+  s.auto = Q.map((q,i) => grade(q, s.answers[i]).got);
+  subs.push(s);
+}
+async function importFiles(files){
+  let added = 0, known = 0, bad = 0;
+  for (const f of files){
+    try {
+      const t = await f.text();
+      const m = t.match(/<script type="application\/json" id="abgabe">([\s\S]*?)<\/script>/);
+      const raw = m && JSON.parse(m[1]);
+      if (!raw || !raw.id || !Array.isArray(raw.answers) || raw.answers.length !== Q.length){ bad++; continue; }
+      if (subs.some(x => x.id === String(raw.id))){ known++; continue; }
+      Q.forEach((q,i) => grade(q, raw.answers[i]));
+      addSub(raw); added++;
+    } catch(e){ bad++; }
+  }
+  store(LS_SUBS, subs); renderList();
+  $('importMsg').textContent = `${added} ${added === 1 ? 'Abgabe' : 'Abgaben'} geladen` + (known ? `, ${known} schon in der Liste` : '') + (bad ? `, ${bad} ${bad === 1 ? 'Datei enthielt' : 'Dateien enthielten'} keine gültige Abgabe` : '') + '.';
+}
+$('importFiles').addEventListener('change', e => { importFiles([...e.target.files]); e.target.value = ''; });
+const dz = $('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); importFiles([...e.dataTransfer.files]); });
+$('clearList').onclick = () => {
+  const b = $('clearList');
+  if (!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Wirklich alle Abgaben löschen?'; b.classList.add('danger'); return; }
+  subs = subs.filter(x => x.id === lock); store(LS_SUBS, subs);
+  delete b.dataset.armed; b.textContent = 'Liste leeren'; b.classList.remove('danger');
+  renderList();
+};
+$('copyList').onclick = () => {
+  const txt = ['Name\tAbgabe\tPunkte\tNote', ...subs.map(s => [s.name, fmt(s.at), de(total(s),1), gradeFor(total(s))].join('\t'))].join('\n');
+  const fallback = () => { const ta = $('copyArea'); ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); $('copyMsg').textContent = 'Bitte mit Strg+C kopieren.'; };
+  try { navigator.clipboard.writeText(txt).then(() => { $('copyMsg').textContent = 'Kopiert. Sie können die Liste z. B. in Excel einfügen.'; }, fallback); } catch(e){ fallback(); }
+};
+
+/* ---------- Einzelansicht einer Abgabe ---------- */
+function openDetail(id){
+  const s = subs.find(x => x.id === id); if (!s) return;
+  renderQuiz($('review'), 'R', 'edit');
+  applyReview(s, 'R', true);
+  renderDetailHead(s);
+  show('detail');
+}
+function applyReview(s, P, editable){
+  Q.forEach((q,i) => {
+    const a = s.answers[i];
+    if (q.type==='mc'){
+      $(`${P}o${i}_${q.ans}`).classList.add('right');
+      const lab = a != null ? $(`${P}o${i}_${a}`) : null;
+      if (lab){
+        lab.querySelector('input').checked = true;
+        lab.classList.add('chosen', a === q.ans ? 'right' : 'wrong');
+        lab.insertAdjacentHTML('beforeend', `<span class="studtag">${editable ? 'Antwort' : 'gewählt'}</span>`);
+      }
+    } else if (q.type==='match'){
+      q.pairs.forEach(([,rt],k) => {
+        const v = Array.isArray(a) ? a[k] : '';
+        const sel = $(`${P}s${i}_${k}`); sel.value = v || ''; if (v) sel.classList.add('stud');
+        const ok = v === rt, row = $(`${P}m${i}_${k}`);
+        row.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) row.insertAdjacentHTML('beforeend', `<span class="sol">Richtig: ${rt}</span>`);
+      });
+    } else {
+      const raw = a && a.raw ? String(a.raw) : '';
+      const c = $(`${P}c${i}`); c.value = raw; if (raw.trim()) c.classList.add('stud'); else c.placeholder = 'keine Antwort';
+      const u = $(`${P}u${i}`); if (u && a){ u.value = a.unit; u.classList.add('stud'); }
+    }
+    if (editable){
+      const pe = $(`${P}pe${i}`); pe.value = eff(s,i);
+      pe.addEventListener('input', () => {
+        let v = parseFloat(pe.value); if (isNaN(v)) return;
+        v = Math.max(0, Math.min(q.pts, Math.round(v*2)/2));
+        if (v === s.auto[i]) delete s.over[i]; else s.over[i] = v;
+        store(LS_SUBS, subs); markQ(s, i, P, true); renderDetailHead(s);
+      });
+      pe.addEventListener('change', () => { pe.value = eff(s,i); });
+    }
+    markQ(s, i, P, editable);
+  });
+  $(P === 'R' ? 'review' : 'studReview').querySelectorAll('input:not([type=number]), select').forEach(el => el.disabled = true);
+}
+function markQ(s, i, P, editable){
+  const q = Q[i], g = grade(q, s.answers[i]), e = eff(s,i), cls = e === q.pts ? 'ok' : e > 0 ? 'part' : 'no';
+  const art = $(`${P}q${i}`); art.classList.remove('ok','part','no'); art.classList.add(cls);
+  const pt = $(`${P}pts${i}`); if (pt) pt.textContent = `${de(e,1)} / ${q.pts} ${q.pts===1?'Punkt':'Punkte'}`;
+  $(`${P}fb${i}`).innerHTML = `<p class="fb ${cls}">${g.msg}${s.over[i] != null ? `<br><span class="chip">von der Lehrkraft geändert, automatisch: ${de(s.auto[i],1)} P.</span>` : ''}</p>`;
+}
+function summaryHtml(s, P, goodTitle, todoTitle){
+  const t = total(s), pct = t/MAX*100, res = {};
+  Q.forEach((q,i) => {
+    const r = (res[q.topic] ||= {got:0, max:0, wrong:[], right:[]});
+    const e = eff(s,i); r.got += e; r.max += q.pts;
+    (e === q.pts ? r.right : r.wrong).push({q, g: grade(q, s.answers[i])});
+  });
+  const bars = Object.entries(TOPICS).map(([k,T]) => {
+    const r = res[k], p = r.got/r.max*100, col = p >= 80 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
+    return `<div class="bar"><span>${T.name}</span><div class="track" role="img" aria-label="${T.name}: ${Math.round(p)} Prozent"><div class="fill" style="width:${p}%;background:${col}"></div></div><span class="val">${de(r.got,1)}/${r.max}</span></div>`;
+  }).join('');
+  const good = [], todo = [];
+  for (const [k,T] of Object.entries(TOPICS)){
+    const r = res[k], p = r.got/r.max*100;
+    if (r.right.length) good.push(`<li><b>${T.name}</b><span class="chip">${Math.round(p)} %</span><br><span class="muted">${r.right.map(x => x.q.skill).join(' · ')}</span></li>`);
+    if (r.wrong.length) todo.push(`<li><b>${T.name}</b><span class="chip">${Math.round(p)} %</span><ul>${r.wrong.map(x => `<li>${x.q.skill}${x.g.sigIssue ? ' (nur die Rundung)' : ''} <a href="#${P}q${x.q.i}">Aufgabe ${x.q.n}</a>${x.g.hint ? `<br><span class="muted">Tipp: ${x.g.hint}</span>` : ''}</li>`).join('')}</ul></li>`);
+  }
+  return `<div class="score"><div class="big">${de(t,1)} <small>/ ${MAX} Punkte</small></div><div class="big" style="font-size:2rem">${Math.round(pct)} %</div><div class="gradebox">Note <b>${gradeFor(t)}</b></div></div>
+    <div class="bars">${bars}</div>
+    <div class="fbcols">
+      <div class="fbcol good"><h3>${goodTitle}</h3>${good.length ? `<ul>${good.join('')}</ul>` : '<p style="margin:0">Noch keine Aufgabe mit voller Punktzahl.</p>'}</div>
+      <div class="fbcol todo"><h3>${todoTitle}</h3>${todo.length ? `<ul>${todo.join('')}</ul>` : '<p style="margin:0">Nichts, alle Aufgaben mit voller Punktzahl.</p>'}</div>
+    </div>`;
+}
+function renderDetailHead(s){
+  const t = total(s), pct = t/MAX*100, res = {};
+  Q.forEach((q,i) => {
+    const r = (res[q.topic] ||= {got:0, max:0, wrong:[], right:[]});
+    const e = eff(s,i); r.got += e; r.max += q.pts;
+    (e === q.pts ? r.right : r.wrong).push({q, g: grade(q, s.answers[i])});
+  });
+  const bars = Object.entries(TOPICS).map(([k,T]) => {
+    const r = res[k], p = r.got/r.max*100, col = p >= 80 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
+    return `<div class="bar"><span>${T.name}</span><div class="track" role="img" aria-label="${T.name}: ${Math.round(p)} Prozent"><div class="fill" style="width:${p}%;background:${col}"></div></div><span class="val">${de(r.got,1)}/${r.max}</span></div>`;
+  }).join('');
+  const good = [], todo = [];
+  for (const [k,T] of Object.entries(TOPICS)){
+    const r = res[k], p = r.got/r.max*100;
+    if (r.right.length) good.push(`<li><b>${T.name}</b><span class="chip">${Math.round(p)} %</span><br><span class="muted">${r.right.map(x => x.q.skill).join(' · ')}</span></li>`);
+    if (r.wrong.length) todo.push(`<li><b>${T.name}</b><span class="chip">${Math.round(p)} %</span><ul>${r.wrong.map(x => `<li>${x.q.skill}${x.g.sigIssue ? ' (nur die Rundung)' : ''} <a href="#Rq${x.q.i}">Aufgabe ${x.q.n}</a></li>`).join('')}</ul></li>`);
+  }
+  $('detailHead').innerHTML = `<div class="row noprint" style="justify-content:space-between"><div class="row"><button type="button" id="backList">← Zur Übersicht</button><button type="button" class="primary" id="printDetail">Korrigierten Test drucken</button></div><span class="legend"><span class="stud">Blau</span> = Eingabe der Schülerin / des Schülers</span></div>
+    <div class="eyebrow">Abgabe von ${esc(s.name)} · ${fmt(s.at)}</div>${intact(s) ? '' : '<p class="fb no" style="margin:0">Achtung: Die Abgabe-Datei scheint nachträglich verändert worden zu sein. Die Prüfsumme passt nicht zu den Antworten.</p>'}
+    <div class="score"><div class="big">${de(t,1)} <small>/ ${MAX} Punkte</small></div><div class="big" style="font-size:2rem">${Math.round(pct)} %</div><div class="gradebox">Note <b>${gradeFor(t)}</b></div></div>
+    <div class="bars">${bars}</div>
+    <div class="fbcols">
+      <div class="fbcol good"><h3>Das kann sie / er schon gut</h3>${good.length ? `<ul>${good.join('')}</ul>` : '<p style="margin:0">Noch keine Aufgabe mit voller Punktzahl.</p>'}</div>
+      <div class="fbcol todo"><h3>Hier besteht Nachholbedarf</h3>${todo.length ? `<ul>${todo.join('')}</ul>` : '<p style="margin:0">Nichts, alle Aufgaben mit voller Punktzahl.</p>'}</div>
+    </div>
+    <p class="legend" style="margin:0"><span class="stud">Blau</span> = Eingabe der Schülerin / des Schülers · grün umrandet = richtige Lösung</p>
+    <p class="muted noprint" style="margin:0">Die Punkte jeder Aufgabe können Sie im Feld oben rechts an der Aufgabe ändern. Änderungen werden sofort gespeichert. Die Note richtet sich nach dem Notenschlüssel in der Übersicht.</p>`;
+  $('backList').onclick = showTeacher;
+  $('printDetail').onclick = () => { document.body.classList.remove('pl'); try { window.print(); } catch(e){} };
+}
+
+/* ---------- Start ---------- */
+$('quiz').addEventListener('input', () => { progress(); saveDraft(); });
+$('quiz').addEventListener('change', () => { progress(); saveDraft(); });
+$('name').addEventListener('input', saveDraft);
+$('submit').onclick = trySubmit;
+if (EMB || lock) showLocked(); else showStudent();
+})();
+</script>
+</body>
+</html>
