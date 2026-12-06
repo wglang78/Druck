@@ -403,9 +403,72 @@ table.mtab small{color:var(--muted)}
 <!-- ===== HYDRAULIK ===== -->
 <section id="view-hydraulik" hidden><div class="wrap">
   <div>
-    <div class="eyebrow">Hydraulik · Druck überträgt Kraft</div>
+    <div class="eyebrow">1.2 Hydraulische Anlagen</div>
     <h2>Wie bremst ein Finger ein ganzes Fahrrad?</h2>
     <p class="lead">Bei einer hydraulischen Scheibenbremse ziehst du nur mit wenig Kraft am Hebel. Am Rad pressen die Bremsbeläge aber mit einer viel größeren Kraft gegen die Bremsscheibe. Dahinter stecken drei Ideen, die du schon kennst: das Teilchenmodell, den Druck und die Formel p = F : A.</p>
+  </div>
+
+  <div>
+    <div class="eyebrow">1.2.1 So sehen sie beispielsweise aus</div>
+    <h2>Hydraulische Anlagen im Alltag</h2>
+    <p class="lead">Alle drei Geräte funktionieren nach demselben Prinzip: Ein kleiner <b>Pumpkolben</b> drückt auf eine eingeschlossene Flüssigkeit, ein großer <b>Arbeitskolben</b> gibt die große Kraft weiter.</p>
+  </div>
+  <div class="ideas">
+    <div class="idea">
+      <h3>Hydraulische Fahrradbremse</h3>
+      <svg viewBox="0 0 240 120" aria-label="Bremshebel am Lenker, Leitung mit Öl, Bremssattel an der Bremsscheibe">
+        <path d="M20 30 H110" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 36 L100 60" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="48" y="22" width="22" height="16" rx="3" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M70 32 C130 32 120 90 160 86" fill="none" stroke="var(--water)" stroke-width="5"/>
+        <circle cx="190" cy="78" r="32" fill="none" stroke="var(--muted)" stroke-width="4"/>
+        <circle cx="190" cy="78" r="5" fill="var(--muted)"/>
+        <rect x="158" y="72" width="22" height="26" rx="4" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <text x="20" y="16" font-size="10.5" fill="var(--muted)">Bremshebel mit Pumpkolben</text>
+        <text x="96" y="116" font-size="10.5" fill="var(--muted)">Bremssattel mit Arbeitskolben</text>
+      </svg>
+      <p>Ein Finger am Hebel reicht, um die Bremsbeläge mit großer Kraft an die Scheibe zu pressen. Probiere es in <a href="#hydraulik" data-scroll="station4">Station 4</a> aus.</p>
+    </div>
+    <div class="idea">
+      <h3>Hydraulische Presse</h3>
+      <svg viewBox="0 0 240 120" aria-label="Hydraulische Presse mit Pumphebel, kleinem und großem Zylinder und einem Werkstück unter der Pressplatte">
+        <rect x="150" y="10" width="70" height="10" fill="var(--ink)"/>
+        <path d="M156 20 V60 M214 20 V60" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="168" y="50" width="34" height="12" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/>
+        <rect x="160" y="62" width="50" height="8" fill="var(--ink)"/>
+        <path d="M160 70 V104 H210 V70" fill="var(--water)" fill-opacity=".45" stroke="var(--muted)" stroke-width="2.5"/>
+        <path d="M60 60 V104 H76 V60" fill="var(--water)" fill-opacity=".45" stroke="var(--muted)" stroke-width="2.5"/>
+        <path d="M76 98 H160" stroke="var(--water)" stroke-width="6"/>
+        <path d="M68 58 V36 L30 26" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <text x="20" y="118" font-size="10.5" fill="var(--muted)">Pumpkolben</text>
+        <text x="150" y="118" font-size="10.5" fill="var(--muted)">Arbeitskolben</text>
+        <text x="96" y="46" font-size="10.5" fill="var(--muted)">Werkstück</text>
+        <path d="M150 48 H166" stroke="var(--muted)" stroke-width="1.2"/>
+      </svg>
+      <p>Mit wenigen Pumpbewegungen am Hebel presst der große Arbeitskolben ein Werkstück mit einer riesigen Kraft zusammen, zum Beispiel beim Formen von Blech.</p>
+    </div>
+    <div class="idea">
+      <h3>Hydraulische Hebebühne</h3>
+      <svg viewBox="0 0 240 120" aria-label="Hebebühne: großer Arbeitskolben hebt ein Auto, daneben die Pumpe">
+        <path d="M120 70 V112 H200 V70" fill="var(--water)" fill-opacity=".45" stroke="var(--muted)" stroke-width="2.5"/>
+        <rect x="150" y="40" width="20" height="40" fill="var(--ink)" opacity=".7"/>
+        <rect x="110" y="34" width="100" height="6" fill="var(--ink)"/>
+        <path d="M118 34 V24 Q120 18 130 16 L144 6 Q150 2 160 2 H180 Q188 2 192 8 L200 16 Q206 18 206 24 V34Z" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="134" cy="34" r="6" fill="var(--ink)"/><circle cx="190" cy="34" r="6" fill="var(--ink)"/>
+        <path d="M40 80 V112 H120" fill="none" stroke="var(--muted)" stroke-width="2.5"/>
+        <path d="M54 80 V100 H120" fill="none" stroke="var(--muted)" stroke-width="2.5"/>
+        <path d="M41 100 H53 V111 H119 V101" fill="var(--water)" opacity=".45"/>
+        <rect x="41" y="74" width="12" height="26" fill="var(--ink)" opacity=".75"/>
+        <text x="14" y="70" font-size="10.5" fill="var(--muted)">Pumpe</text>
+      </svg>
+      <p>Ein schweres Auto lässt sich mit kleiner Kraft anheben. Dafür muss man aber sehr oft pumpen. Rechne es in der <a href="#hydraulik" data-scroll="task3c">Zusatzaufgabe</a> nach.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="eyebrow">1.2.2 Grundlegendes</div>
+    <h2>Hydraulische Kraftwandlung</h2>
+    <p class="lead">Drei Ideen erklären, wie eine hydraulische Anlage aus einer kleinen Kraft eine große macht.</p>
   </div>
 
   <div class="ideas">
@@ -461,22 +524,25 @@ table.mtab small{color:var(--muted)}
 
   <div class="formula">
     <div class="chain"><span><span class="f">F₁</span> : <span class="a">A₁</span></span><span>=</span><span class="p">p</span><span>=</span><span><span class="f">F₂</span> : <span class="a">A₂</span></span>
-      <small>Der Druck <b>p</b> ist am Pumpenkolben (1) und am Arbeitskolben (2) gleich groß.</small></div>
-    <p class="note" style="flex:1 1 280px"><b>Nichts ist umsonst:</b> Die Kraft wird größer, dafür wird der Weg kleiner. Das Öl, das der kleine Pumpenkolben wegschiebt, verteilt sich auf die große Fläche der Arbeitskolben. Sie bewegen sich deshalb nur ein winziges Stück. Bei der Bremse reicht das: Die Beläge müssen nur einen halben Millimeter bis zur Scheibe.</p>
+      <small>Der Druck <b>p</b> ist am Pumpkolben (1) und am Arbeitskolben (2) gleich groß. Umgestellt: <b>F₂ : F₁ = A₂ : A₁</b>. Die Kräfte verhalten sich wie die Querschnittsflächen.</small></div>
+    <p class="note" style="flex:1 1 280px"><b>Goldene Regel der Mechanik:</b> Die Kraft wird größer, dafür wird der Weg kleiner. Das Öl, das der kleine Pumpkolben wegschiebt, verteilt sich auf die große Fläche der Arbeitskolben. Sie bewegen sich deshalb nur ein winziges Stück. Bei der Bremse reicht das: Die Beläge müssen nur einen halben Millimeter bis zur Scheibe.</p>
   </div>
+
+  <div data-cloze="hCloze"></div>
+
 
   <div class="station" id="station4">
     <div>
       <div class="eyebrow">Station 4 · Hydraulische Fahrradbremse</div>
-      <canvas id="hyCanvas" width="640" height="360" aria-label="Simulation einer hydraulischen Fahrradbremse: Pumpenkolben, Leitung mit Öl, zwei Arbeitskolben an der Bremsscheibe"></canvas>
+      <canvas id="hyCanvas" width="640" height="360" aria-label="Simulation einer hydraulischen Fahrradbremse: Pumpkolben, Leitung mit Öl, zwei Arbeitskolben an der Bremsscheibe"></canvas>
       <div class="row" style="margin-top:10px">
         <button type="button" id="hySpin">Rad neu anwerfen</button>
         <button type="button" id="hyTask">Werte der Aufgabe einstellen</button>
       </div>
     </div>
     <div class="controls">
-      <div class="ctl"><label for="hF"><span>Kraft auf den Pumpenkolben <span style="color:var(--accent)">F₁</span></span> <output id="hFo">0 N</output></label><input type="range" id="hF" min="0" max="200" step="5" value="0"></div>
-      <div class="ctl"><label for="hA1"><span>Fläche Pumpenkolben <span style="color:var(--ok)">A₁</span></span> <output id="hA1o">0,5 cm²</output></label><input type="range" id="hA1" min="0.25" max="2" step="0.25" value="0.5"></div>
+      <div class="ctl"><label for="hF"><span>Kraft auf den Pumpkolben <span style="color:var(--accent)">F₁</span></span> <output id="hFo">0 N</output></label><input type="range" id="hF" min="0" max="200" step="5" value="0"></div>
+      <div class="ctl"><label for="hA1"><span>Fläche Pumpkolben <span style="color:var(--ok)">A₁</span></span> <output id="hA1o">0,5 cm²</output></label><input type="range" id="hA1" min="0.25" max="2" step="0.25" value="0.5"></div>
       <div class="ctl"><label for="hA2"><span>Fläche Arbeitskolben <span style="color:var(--ok)">A₂</span></span> <output id="hA2o">6 cm²</output></label><input type="range" id="hA2" min="1" max="12" step="0.5" value="6"></div>
       <label class="check"><input type="checkbox" id="hAir"> Luftblasen im Öl</label>
       <div class="calc" id="hCalc"></div>
@@ -510,7 +576,7 @@ table.mtab small{color:var(--muted)}
   </div>
 
   <div>
-    <div class="eyebrow">Übung macht den Meister · Aufgabe 1</div>
+    <div class="eyebrow">1.2.3 Übung macht den Meister · Aufgabe 1</div>
     <h2>Die hydraulische Fahrradbremse</h2>
     <p class="lead">Löse die Aufgaben der Reihe nach. Bei jeder Aufgabe kannst du dir Tipps holen. Die Simulation oben hilft dir beim Überprüfen.</p>
   </div>
@@ -529,12 +595,12 @@ table.mtab small{color:var(--muted)}
       <div id="aOrderFb"></div>
     </details>
     <div class="row"><button type="button" class="primary hold" data-hold="aSolBox">Musterlösung (gedrückt halten)</button></div>
-    <p class="solution" id="aSolBox" hidden>Wenn man den Bremshebel zieht, drückt der Hebel den <b>Pumpenkolben</b> in den Zylinder. Der Kolben übt eine Kraft auf das Hydrauliköl aus. Dadurch entsteht im Öl ein <b>Druck</b>. Weil sich Öl nicht zusammendrücken lässt, breitet sich der Druck durch die Leitung <b>im ganzen Öl gleichmäßig</b> aus. Derselbe Druck wirkt auch auf die <b>Arbeitskolben</b>. Weil sie eine <b>größere Fläche</b> haben, wirkt auf sie eine <b>größere Kraft</b> (F = p · A). Die Arbeitskolben pressen die <b>Bremsbeläge</b> von beiden Seiten gegen die <b>Bremsscheibe</b>. Durch die Reibung wird das Rad gebremst. Lässt man den Hebel los, sinkt der Druck und die Kolben gehen zurück.</p>
+    <p class="solution" id="aSolBox" hidden>Wenn man den Bremshebel zieht, drückt der Hebel den <b>Pumpkolben</b> in den Zylinder. Der Kolben übt eine Kraft auf das Hydrauliköl aus. Dadurch entsteht im Öl ein <b>Druck</b>. Weil sich Öl nicht zusammendrücken lässt, breitet sich der Druck durch die Leitung <b>im ganzen Öl gleichmäßig</b> aus. Derselbe Druck wirkt auch auf die <b>Arbeitskolben</b>. Weil sie eine <b>größere Fläche</b> haben, wirkt auf sie eine <b>größere Kraft</b> (F = p · A). Die Arbeitskolben pressen die <b>Bremsbeläge</b> von beiden Seiten gegen die <b>Bremsscheibe</b>. Durch die Reibung wird das Rad gebremst. Lässt man den Hebel los, sinkt der Druck und die Kolben gehen zurück.</p>
   </div>
 
   <div class="task" id="taskB">
     <h3><span class="tlabel">b)</span> Druck im Hydrauliköl</h3>
-    <p class="ctx">Beim Bremsen wird auf den Pumpenkolben (A<sub>PK</sub> = 0,50 cm²) eine Kraft von 150 N ausgeübt. Berechne den dadurch im Hydrauliköl erzeugten Druck.</p>
+    <p class="ctx">Beim Bremsen wird auf den Pumpkolben (A<sub>PK</sub> = 0,50 cm²) eine Kraft von 150 N ausgeübt. Berechne den dadurch im Hydrauliköl erzeugten Druck.</p>
     <form class="ans" id="bForm" autocomplete="off">
       <span>p =</span><input type="text" id="bIn" inputmode="decimal" aria-label="Druck">
       <select id="bUnit" aria-label="Einheit"><option>N/cm²</option><option>Pa</option><option>hPa</option><option>bar</option></select>
@@ -571,7 +637,7 @@ table.mtab small{color:var(--muted)}
       <dt>Formel</dt><dd>F = p · A</dd>
       <dt>Rechnung</dt><dd>F = 300 N/cm² · 6,0 cm² = 1800 N</dd>
       <dt>Kontrolle</dt><dd>6,0 cm² : 0,50 cm² = 12 → 12 · 150 N = 1800 N</dd>
-      <dt>Antwort</dt><dd style="font-family:var(--f-body)">Auf den Arbeitskolben wirkt eine Kraft von 1800 N. Das ist 12-mal so viel wie die Kraft am Pumpenkolben, weil seine Fläche 12-mal so groß ist.</dd>
+      <dt>Antwort</dt><dd style="font-family:var(--f-body)">Auf den Arbeitskolben wirkt eine Kraft von 1800 N. Das ist 12-mal so viel wie die Kraft am Pumpkolben, weil seine Fläche 12-mal so groß ist.</dd>
     </dl></div>
   </div>
 
@@ -581,11 +647,11 @@ table.mtab small{color:var(--muted)}
     <div class="mc" id="dMc"></div>
     <div class="row"><button type="button" class="primary" id="dCheck">Prüfen</button><button type="button" class="hold" data-hold="dSol">Musterlösung (gedrückt halten)</button><button type="button" id="dTry">In der Simulation ausprobieren</button></div>
     <div id="dFb"></div>
-    <p class="solution" id="dSol" hidden><b>Musterlösung:</b> Luft ist ein Gas. Die Gasteilchen haben große Abstände, deshalb lässt sich Luft zusammendrücken. Öl dagegen kaum. Zieht man am Bremshebel, drückt der Pumpenkolben zuerst die Luftblasen zusammen, statt die Arbeitskolben zu bewegen. Dafür braucht er viel Weg. Der Hebel schlägt am Griff an, bevor ein großer Druck entstehen kann. Weil der Druck klein bleibt, ist auch die Kraft F = p · A auf die Arbeitskolben klein. Die Beläge drücken kaum auf die Scheibe und die Bremse bremst nur schwach.</p>
+    <p class="solution" id="dSol" hidden><b>Musterlösung:</b> Luft ist ein Gas. Die Gasteilchen haben große Abstände, deshalb lässt sich Luft zusammendrücken. Öl dagegen kaum. Zieht man am Bremshebel, drückt der Pumpkolben zuerst die Luftblasen zusammen, statt die Arbeitskolben zu bewegen. Dafür braucht er viel Weg. Der Hebel schlägt am Griff an, bevor ein großer Druck entstehen kann. Weil der Druck klein bleibt, ist auch die Kraft F = p · A auf die Arbeitskolben klein. Die Beläge drücken kaum auf die Scheibe und die Bremse bremst nur schwach.</p>
   </div>
 
   <div>
-    <div class="eyebrow">Übung macht den Meister · Aufgabe 3</div>
+    <div class="eyebrow">Zusatzaufgabe</div>
     <h2>Die hydraulische Hebebühne</h2>
     <p class="lead">Die Abbildung zeigt einen hydraulischen Kraftwandler. Die Querschnittsflächen der Kolben betragen <b>A₁ = 60 cm²</b> (Pumpkolben) und <b>A₂ = 56,0 dm²</b> (Arbeitskolben).</p>
   </div>
@@ -1671,14 +1737,14 @@ function updUI(){
     h += `<br>Erwartet: ${de(m.pT/1e4,1)} N/cm²<br><span class="big">erreicht: p = ${de(pN,2)} N/cm²</span><br>= ${de(m.p/1e5,2)} bar<br>`;
   } else h += `<br><span class="big">p = 0</span><br>`;
   h += `<span style="color:var(--ok)">F₂</span> = p · A₂ = ${de(pN,1)} N/cm² · ${de(m.A2)} cm² = <b>${de(Math.round(m.F2))} N</b> je Arbeitskolben<br>`;
-  h += `<span style="color:var(--muted)">Flächen: A₂ : A₁ = ${de(k,1)}. Weg Pumpenkolben: ${de(m.s1,1)} mm · Weg je Arbeitskolben: ${de(m.s2,2)} mm</span>`;
+  h += `<span style="color:var(--muted)">Flächen: A₂ : A₁ = ${de(k,1)}. Weg Pumpkolben: ${de(m.s1,1)} mm · Weg je Arbeitskolben: ${de(m.s2,2)} mm</span>`;
   $('hCalc').innerHTML = h;
   let n;
-  if (m.F1 === 0) n = '<b>Probier es aus:</b> Erhöhe die Kraft F₁. Der Pumpenkolben drückt auf das Öl, und der Druck breitet sich bis zu den Arbeitskolben aus.';
-  else if (m.stop && m.air && m.touch) n = `<b>Luftblasen!</b> Der Pumpenkolben drückt zuerst die Luft zusammen. Der Hebel ist schon am Anschlag, aber der Druck beträgt nur ${de(m.p/1e5,2)} bar statt ${de(m.pT/1e5,1)} bar. Die Bremse greift kaum. Das Rad dreht weiter.`;
-  else if (m.stop) n = '<b>Weg zu kurz:</b> Der Pumpenkolben ist so klein, dass sein ganzer Weg nicht reicht, um die Beläge bis an die Scheibe zu schieben. Kraft gespart heißt Weg verloren.';
-  else if (m.air) n = `<b>Gerade noch:</b> Die Luft ist zusammengedrückt, aber der Pumpenkolben braucht dafür ${de(m.s1,1)} mm Weg. Mit etwas mehr Luft wäre der Hebel am Anschlag.`;
-  else n = `<b>Beobachte:</b> Der Druck ist im ganzen Öl gleich. Der Arbeitskolben ist ${de(k,1)}-mal so groß wie der Pumpenkolben, deshalb ist auch die Kraft ${de(k,1)}-mal so groß. Dafür bewegt er sich nur ein winziges Stück.`;
+  if (m.F1 === 0) n = '<b>Probier es aus:</b> Erhöhe die Kraft F₁. Der Pumpkolben drückt auf das Öl, und der Druck breitet sich bis zu den Arbeitskolben aus.';
+  else if (m.stop && m.air && m.touch) n = `<b>Luftblasen!</b> Der Pumpkolben drückt zuerst die Luft zusammen. Der Hebel ist schon am Anschlag, aber der Druck beträgt nur ${de(m.p/1e5,2)} bar statt ${de(m.pT/1e5,1)} bar. Die Bremse greift kaum. Das Rad dreht weiter.`;
+  else if (m.stop) n = '<b>Weg zu kurz:</b> Der Pumpkolben ist so klein, dass sein ganzer Weg nicht reicht, um die Beläge bis an die Scheibe zu schieben. Kraft gespart heißt Weg verloren.';
+  else if (m.air) n = `<b>Gerade noch:</b> Die Luft ist zusammengedrückt, aber der Pumpkolben braucht dafür ${de(m.s1,1)} mm Weg. Mit etwas mehr Luft wäre der Hebel am Anschlag.`;
+  else n = `<b>Beobachte:</b> Der Druck ist im ganzen Öl gleich. Der Arbeitskolben ist ${de(k,1)}-mal so groß wie der Pumpkolben, deshalb ist auch die Kraft ${de(k,1)}-mal so groß. Dafür bewegt er sich nur ein winziges Stück.`;
   $('hNote').innerHTML = n;
 }
 [hF,hA1,hA2,hAir].forEach(el => el.addEventListener('input', updUI));
@@ -1764,7 +1830,7 @@ function draw(now){
   for (let y = 176 + off - 24; y < 360; y += 24) if (y > 176) ctx.fillRect(495, y, 10, 3);
   ctx.globalAlpha = 1;
 
-  // Pumpenkolben + Stange
+  // Pumpkolben + Stange
   ctx.fillStyle = ink; ctx.fillRect(xp-22, cy1-r1+1, 22, 2*r1-2); ctx.fillRect(20, cy1-3, xp-42, 6);
   // Kraftpfeil F1
   if (m.F1 > 0){
@@ -1783,7 +1849,7 @@ function draw(now){
   }
   // Beschriftungen
   ctx.fillStyle = wall; fnt(400,14);
-  ctx.fillText('Pumpenkolben A₁', x0, cy1+r1+22);
+  ctx.fillText('Pumpkolben A₁', x0, cy1+r1+22);
   ctx.fillText('Arbeitskolben A₂', 250, cy2+5);
   ctx.fillText('Hydrauliköl', 300, cy1+30);
   ctx.fillText('Bremsscheibe', 520, 352);
@@ -1800,7 +1866,7 @@ document.querySelectorAll('[data-tip]').forEach(b => b.onclick = () => { $(b.dat
 
 /* --- Aufgabe a --- */
 const KW = [
-  ['Pumpenkolben', /pumpe?n?kolben/i],
+  ['Pumpkolben', /pumpe?n?kolben/i],
   ['Druck im Öl', /druck/i],
   ['breitet sich überall gleich aus', /(überall|gleichmäßig|gleich groß|alle richtung|ausbreit|breitet|weitergeleitet|weitergegeben|überträgt|übertragen)/i],
   ['Arbeitskolben', /arbeitskolben/i],
@@ -1852,8 +1918,8 @@ document.querySelectorAll('[data-hold]').forEach(b => {
   b.addEventListener('contextmenu', e => e.preventDefault());
 });
 const STEPS = [
-  'Die Hand zieht den Bremshebel. Er schiebt den Pumpenkolben in den Zylinder.',
-  'Der Pumpenkolben drückt auf das Hydrauliköl. Im Öl entsteht ein Druck.',
+  'Die Hand zieht den Bremshebel. Er schiebt den Pumpkolben in den Zylinder.',
+  'Der Pumpkolben drückt auf das Hydrauliköl. Im Öl entsteht ein Druck.',
   'Der Druck breitet sich durch die Leitung im ganzen Öl gleichmäßig aus.',
   'Derselbe Druck wirkt auf die Arbeitskolben. Wegen ihrer größeren Fläche wirkt auf sie eine größere Kraft.',
   'Die Arbeitskolben pressen die Bremsbeläge gegen die Bremsscheibe. Die Reibung bremst das Rad.',
@@ -1873,7 +1939,7 @@ function renderOrder(){
     const r = picked.filter((i,k) => i===k).length;
     fb.innerHTML = r === STEPS.length
       ? '<p class="fb ok"><strong>Perfekt!</strong> Das ist die richtige Reihenfolge. Nutze die Sätze als Gerüst für deinen eigenen Text.</p>'
-      : `<p class="fb bad"><strong>${r} von ${STEPS.length} stehen richtig.</strong> Denke an den Weg der Kraft: Hand → Pumpenkolben → Öl → Arbeitskolben → Bremsscheibe.</p>`;
+      : `<p class="fb bad"><strong>${r} von ${STEPS.length} stehen richtig.</strong> Denke an den Weg der Kraft: Hand → Pumpkolben → Öl → Arbeitskolben → Bremsscheibe.</p>`;
   }
 }
 $('aReset').onclick = () => { picked = []; renderOrder(); };
@@ -1905,7 +1971,7 @@ $('cForm').addEventListener('submit', e => {
   const v = parseNum($('cIn').value), fb = $('cFb');
   if (isNaN(v)){ fb.innerHTML = '<p class="fb bad">Gib eine Zahl ein.</p>'; return; }
   if (near(v,1800)){
-    fb.innerHTML = '<p class="fb ok"><strong>Richtig!</strong> Auf den Arbeitskolben wirken 1800 N. Das ist 12-mal so viel wie die 150 N am Pumpenkolben.</p>';
+    fb.innerHTML = '<p class="fb ok"><strong>Richtig!</strong> Auf den Arbeitskolben wirken 1800 N. Das ist 12-mal so viel wie die 150 N am Pumpkolben.</p>';
     return;
   }
   let msg = 'Prüfe deine Rechnung. Hol dir einen Tipp, wenn du nicht weiterkommst.';
@@ -1923,9 +1989,9 @@ $('cForm').addEventListener('submit', e => {
 const MC = [
   [true,  'Luft ist ein Gas und lässt sich zusammendrücken, Öl dagegen kaum.', 'Genau: Gasteilchen haben große Abstände.'],
   [false, 'Luft leitet den Druck überhaupt nicht weiter.', 'Doch, auch Luft gibt Druck weiter. Sie muss aber erst zusammengedrückt werden.'],
-  [true,  'Beim Ziehen wird zuerst die Luft zusammengedrückt, statt die Arbeitskolben zu bewegen.', 'Richtig: Der Weg des Pumpenkolbens geht für die Luft verloren.'],
+  [true,  'Beim Ziehen wird zuerst die Luft zusammengedrückt, statt die Arbeitskolben zu bewegen.', 'Richtig: Der Weg des Pumpkolbens geht für die Luft verloren.'],
   [false, 'Die Luftblasen machen das Öl leichter, deshalb drückt es schwächer.', 'Das Gewicht des Öls spielt hier keine Rolle. Entscheidend ist der Druck.'],
-  [true,  'Der Hebel schlägt am Griff an, bevor ein großer Druck entstehen kann.', 'Richtig: Der Weg des Pumpenkolbens ist begrenzt.'],
+  [true,  'Der Hebel schlägt am Griff an, bevor ein großer Druck entstehen kann.', 'Richtig: Der Weg des Pumpkolbens ist begrenzt.'],
   [false, 'Die Luftblasen verkleinern die Fläche der Arbeitskolben.', 'Die Kolbenflächen bleiben gleich. Der Druck wird kleiner.'],
   [true,  'Weil der Druck klein bleibt, ist auch die Kraft F = p · A auf die Arbeitskolben klein.', 'Genau, das ist der letzte Schritt der Begründung.'],
 ];
@@ -2672,6 +2738,22 @@ function drawSw(dt){
   const label = Math.abs(sw.v) > 8 ? (sw.v > 0 ? 'sinkt …' : 'steigt …') : (st==='schwimmt' ? 'schwimmt' : st==='schwebt' ? 'schwebt' : 'liegt am Boden');
   ctx.fillText(label, TANK.x1 + 14, 200);
 }
+
+/* Sprünge innerhalb eines Reiters, ohne den Reiter zu wechseln */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-scroll]'); if (!a) return;
+  const t = document.getElementById(a.dataset.scroll); if (!t) return;
+  e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ================= HYDRAULIK (1.2): Lückentext ================= */
+buildCloze(document.querySelector('[data-cloze="hCloze"]'), 'Merksätze: Hydraulische Anlagen', [
+  '<b>Aufbau:</b> Hydraulische Hebeanlagen (z. B. {Hebebühnen|Luftpumpen|Federwaagen}) bestehen im Prinzip aus zwei verschieden {großen|langen|schweren} Zylindern mit {Kolben|Ventilen}, die durch ein {Rohr|Kabel} miteinander {verbunden|verschweißt} und mit einer {Flüssigkeit|Luft} gefüllt sind.',
+  'Durch eine {kleine|große} Kraft auf den Pumpkolben (PK) mit einer {kleinen|großen} Querschnittsfläche wird in der {eingeschlossenen Flüssigkeit|umgebenden Luft} ein {großer|kleiner} Druck erzeugt.',
+  'Dieser Druck bewirkt eine {große|kleine} Kraft auf den Arbeitskolben (AK) mit seiner viel {größeren|kleineren} Querschnittsfläche.',
+  'Hydraulische Anlagen sind {Kraftwandler|Energiequellen}. Die {Beträge|Richtungen} der {Kräfte|Drücke} auf die Kolben verhalten sich wie die {Querschnittsflächen|Massen} der Kolben: F<sub>AK</sub> : F<sub>PK</sub> = A<sub>AK</sub> : A<sub>PK</sub>.',
+  '<b>Energieübertragung:</b> Hydraulische Anlagen übertragen {Energie|Masse} mithilfe {eingeschlossener|offener} Flüssigkeiten (oder {Gase|Feststoffe}). Was man dabei an {Kraft|Weg} verringert, setzt man an {Weg|Kraft} zu ({Goldene Regel|Erste Regel} der Mechanik).'
+]);
 
 /* ================= DRUCK UND DRUCKMESSUNG (1.1) ================= */
 const vD = $('view-modell');
