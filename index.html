@@ -204,6 +204,10 @@ table.mtab small{color:var(--muted)}
 .hold-overlay > *{transform-origin:top center;box-shadow:0 10px 30px rgba(0,0,0,.3);background:var(--surface)}
 .hold-overlay > .solution{background:var(--ok-soft);border:2px solid var(--ok)}
 .mc label small{display:block;color:var(--muted);margin-top:2px}
+.ebar{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+.ebar b{color:var(--ink);font-family:var(--f-mono)}
+.ebar .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.ebar .fill{height:100%;background:var(--ok);width:25%;transition:width .2s}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -213,7 +217,7 @@ table.mtab small{color:var(--muted)}
   <div class="wrap">
     <div class="brand"><h1>Druckwerkstatt</h1><span>Druck in Flüssigkeiten und Gasen</span></div>
     <nav aria-label="Bereiche">
-      <a href="#modell" id="nav-modell">Modell</a>
+      <a href="#modell" id="nav-modell">Druck</a>
       <a href="#ueben" id="nav-ueben">Umrechnen üben</a>
       <a href="#hydraulik" id="nav-hydraulik">Hydraulik</a>
       <a href="#schweredruck" id="nav-schweredruck">Schweredruck</a>
@@ -226,9 +230,87 @@ table.mtab small{color:var(--muted)}
 <!-- ===== MODELL ===== -->
 <section id="view-modell"><div class="wrap">
   <div>
-    <div class="eyebrow">Teilchenmodell</div>
-    <h2>Was ist Druck?</h2>
-    <p class="lead">Druck gibt an, wie groß die Kraft ist, die auf jede Flächeneinheit wirkt. Dieselbe Kraft erzeugt auf einer kleinen Fläche einen großen Druck und auf einer großen Fläche einen kleinen Druck.</p>
+    <div class="eyebrow">1.1 Druck und Druckmessung</div>
+    <h2>Was ist eigentlich Druck?</h2>
+    <p class="lead">Beim Aufpumpen eines Schlauchboots oder beim Spielen mit einer Wasserspritze kommt es auf den richtigen Druck an. Hier findest du heraus, was Druck ist, wie man ihn mit dem Teilchenmodell erklärt und wie man ihn berechnet.</p>
+  </div>
+
+  <div>
+    <div class="eyebrow">1.1.1 Einige Versuche zu Beginn</div>
+    <h2>Was passiert, wenn sich der Druck ändert?</h2>
+    <p class="lead">Probiere beide Versuche in der Simulation aus. Beobachte genau und beantworte dann die Fragen darunter.</p>
+  </div>
+
+  <div class="station" id="stationV1">
+    <div>
+      <div class="eyebrow">Versuch 1 · Luftballon unter der Vakuumglocke</div>
+      <canvas id="vacCanvas" width="640" height="380" aria-label="Glasglocke mit Vakuumpumpe, darin ein schwach aufgepumpter Luftballon und Luftteilchen"></canvas>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="vacS">Luft in der Glocke <output id="vacSo">100 %</output></label><input type="range" id="vacS" min="5" max="100" value="100"></div>
+      <div class="row"><button type="button" class="primary" id="vacPump">Luft abpumpen</button><button type="button" id="vacBack">Luft zurückströmen lassen</button></div>
+      <div class="readout"><div>
+        <div class="sub">Druck in der Glocke</div>
+        <div class="num" id="vacP">1013 hPa</div>
+        <div class="sub" id="vacInfo"></div>
+      </div></div>
+      <p class="note"><b>Beobachte:</b> Die Luft im Ballon ist eingeschlossen. Ihre Teilchen stoßen von innen gegen die Ballonhaut, die Luftteilchen in der Glocke von außen. Was passiert, wenn außen immer weniger Teilchen sind?</p>
+    </div>
+  </div>
+  <div data-task="dV1"></div>
+
+  <div class="station" id="stationV2">
+    <div>
+      <div class="eyebrow">Versuch 2 · Verbundene Spritzen</div>
+      <canvas id="syrCanvas" width="640" height="300" aria-label="Eine dünne und eine dicke Spritze, über einen Schlauch mit Wasser verbunden"></canvas>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="syrS">Dünnen Kolben hineinschieben <output id="syrSo">0 cm</output></label><input type="range" id="syrS" min="0" max="100" value="0"></div>
+      <div class="ctl"><label for="syrF">Kraft F₁ auf den dünnen Kolben <output id="syrFo">5 N</output></label><input type="range" id="syrF" min="1" max="20" value="5"></div>
+      <div class="ctl"><label for="syrK">Dicke Spritze</label>
+        <select id="syrK"><option value="2">A₂ = 2,0 cm² (doppelte Fläche)</option><option value="3">A₂ = 3,0 cm² (dreifache Fläche)</option><option value="4" selected>A₂ = 4,0 cm² (vierfache Fläche)</option></select></div>
+      <div class="row"><button type="button" id="syrAuto">Abwechselnd hin und her</button></div>
+      <div class="calc" id="syrCalc"></div>
+    </div>
+  </div>
+  <div data-task="dV2"></div>
+
+  <div>
+    <div class="eyebrow">1.1.2 Grundlegendes</div>
+    <h2>Druck in eingeschlossenen Gasen</h2>
+    <p class="lead">In einer Luftpumpe, deren Öffnung du zuhältst, ist die Luft eingeschlossen. Schiebst du den Kolben hinein, wird die Luft zusammengepresst. Es sind nicht mehr Teilchen geworden, aber ihr Zustand hat sich geändert: In der Luft herrscht ein höherer Druck.</p>
+  </div>
+  <div data-cloze="dCloze1"></div>
+
+  <div class="station">
+    <div>
+      <div class="eyebrow">Station 2 · Modell: Gas im Zylinder</div>
+      <canvas id="gasCanvas" width="640" height="340" aria-label="Simulation: Gasteilchen in einem Zylinder mit beweglichem Kolben, rote Pfeile zeigen die Kräfte auf die Wände"></canvas>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="gV">Kolben hineinschieben <output id="gVo">100 %</output></label><input type="range" id="gV" min="35" max="100" value="100"></div>
+      <div class="ctl"><label for="gT">Gas erwärmen oder abkühlen <output id="gTo">20 °C</output></label><input type="range" id="gT" min="-100" max="300" value="20"></div>
+      <div class="ctl"><label for="gN">Anzahl Teilchen <output id="gNo">60</output></label><input type="range" id="gN" min="10" max="150" value="60"></div>
+      <div class="readout">
+        <svg width="84" height="56" viewBox="0 0 84 56" aria-hidden="true">
+          <path d="M8 50 A34 34 0 0 1 76 50" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>
+          <path id="gArc" d="M8 50 A34 34 0 0 1 76 50" fill="none" stroke="var(--gauge)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <line id="gNeedle" x1="42" y1="50" x2="42" y2="20" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="50" r="4" fill="var(--ink)"/>
+        </svg>
+        <div><div class="num" id="gP">1013 hPa</div><div class="sub" id="gHits">Stöße auf den Kolben: – pro s</div><div class="sub" id="gF">Kraft auf den Kolben: F = p · A</div><div class="sub" id="gTemp"></div></div>
+      </div>
+      <div class="ebar"><span>Bewegungsenergie der Teilchen <b id="gEtxt">1-fach</b></span><div class="track"><div class="fill" id="gEbar"></div></div></div>
+      <p class="note" id="gNote"><b>Probier es aus:</b> Schiebe den Kolben langsam hinein. Achte auf die Geschwindigkeit der Teilchen, die Energie und den Druck.</p>
+      <div class="row"><button id="gPause">Pause</button><button id="gReset">Zurücksetzen</button></div>
+    </div>
+  </div>
+  <div data-cloze="dCloze2"></div>
+
+  <div>
+    <div class="eyebrow">1.1.3 Druckmessung</div>
+    <h2>Druck ist Kraft pro Fläche</h2>
+    <p class="lead">Ein Gas oder eine Flüssigkeit unter Druck drückt mit Kräften senkrecht auf alle Flächen, die es begrenzen. Auf die doppelte Fläche wirkt die doppelte Kraft. Der Quotient aus Kraft und Fläche ist deshalb immer gleich groß: Das ist der Druck.</p>
   </div>
 
   <div class="formula" aria-label="Definition: Druck gleich Kraft durch Fläche">
@@ -236,9 +318,10 @@ table.mtab small{color:var(--muted)}
     <div class="frac"><span class="fr"><span class="f">F</span><span class="a">A</span></span></div>
     <div class="legend">
       <div><b class="p">p</b> Druck in Pascal (Pa)</div>
-      <div><b class="f">F</b> Kraft in Newton (N), die senkrecht auf die Fläche wirkt</div>
+      <div><b class="f">F</b> Betrag der Kraft in Newton (N), die senkrecht auf die Fläche wirkt</div>
       <div><b class="a">A</b> Fläche in Quadratmetern (m²)</div>
-      <div style="margin-top:4px"><b>1 Pa = 1 N/m²</b>: 1 Newton verteilt auf 1 Quadratmeter</div>
+      <div style="margin-top:4px"><b>1 Pa = 1 N/m²</b>, benannt nach Blaise Pascal (1623–1662)</div>
+      <div><b>1 bar = 100 000 Pa</b> bzw. <b>1 mbar = 100 Pa = 1 hPa</b></div>
     </div>
   </div>
 
@@ -259,58 +342,24 @@ table.mtab small{color:var(--muted)}
       <p class="note" id="fNote"><b>Vergleiche:</b> Lass die Kraft gleich und mach die Fläche größer. Die Kraft verteilt sich, jeder Quadratzentimeter wird weniger belastet und man sinkt weniger ein.</p>
     </div>
   </div>
+  <div data-cloze="dCloze3"></div>
 
   <div>
-    <div class="eyebrow">Teilchenmodell</div>
-    <h2>Woher kommt der Druck in Gasen und Flüssigkeiten?</h2>
-    <p class="lead">Gase und Flüssigkeiten bestehen aus winzigen Teilchen, die sich ständig bewegen. Treffen sie auf eine Wand, üben sie eine Kraft auf sie aus. Die Summe dieser Kräfte geteilt durch die Fläche der Wand ist der Druck.</p>
+    <div class="eyebrow">1.1.4 Übung macht den Meister</div>
+    <h2>Aufgaben zu p = F : A</h2>
+    <p class="lead">Schreibe zuerst Gegeben, Gesucht und die Formel ins Heft. Rechne Flächen in m² und Drücke in Pa um. Gib das Ergebnis mit der passenden Anzahl gültiger Ziffern an. Zehnerpotenzen kannst du so eingeben: <code>3,2·10^4</code>.</p>
   </div>
+  <div data-task="dA1"></div>
+  <div data-task="dA2"></div>
+  <div data-task="dA3"></div>
 
-  <div class="station">
-    <div>
-      <div class="eyebrow">Station 2 · Gas im Zylinder</div>
-      <canvas id="gasCanvas" width="640" height="340" aria-label="Simulation: Gasteilchen in einem Zylinder mit beweglichem Kolben"></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctl"><label for="gV">Kolben hineinschieben <output id="gVo">100 %</output></label><input type="range" id="gV" min="35" max="100" value="100"></div>
-      <div class="ctl"><label for="gT">Temperatur <output id="gTo">20 °C</output></label><input type="range" id="gT" min="-100" max="300" value="20"></div>
-      <div class="ctl"><label for="gN">Anzahl Teilchen <output id="gNo">60</output></label><input type="range" id="gN" min="10" max="150" value="60"></div>
-      <div class="readout">
-        <svg width="84" height="56" viewBox="0 0 84 56" aria-hidden="true">
-          <path d="M8 50 A34 34 0 0 1 76 50" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>
-          <path id="gArc" d="M8 50 A34 34 0 0 1 76 50" fill="none" stroke="var(--gauge)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
-          <line id="gNeedle" x1="42" y1="50" x2="42" y2="20" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="42" cy="50" r="4" fill="var(--ink)"/>
-        </svg>
-        <div><div class="num" id="gP">1013 hPa</div><div class="sub" id="gHits">Stöße auf den Kolben: – pro s</div><div class="sub" id="gF">Kraft auf den Kolben: F = p · A</div></div>
-      </div>
-      <p class="note" id="gNote"><b>Probier es aus:</b> Schiebe den Kolben hinein. Die Teilchen haben weniger Platz und treffen öfter auf den Kolben.</p>
-      <div class="row"><button id="gPause">Pause</button><button id="gReset">Zurücksetzen</button></div>
-    </div>
+  <div>
+    <div class="eyebrow">1.1.5 Blaise Pascal und der Druck</div>
+    <h2>Wer war Blaise Pascal?</h2>
+    <p class="lead">Sieh dir das Video an und beantworte dann die Fragen. Bei manchen Fragen sind <b>mehrere Antworten</b> richtig.</p>
   </div>
-
-  <div class="station">
-    <div>
-      <div class="eyebrow">Station 3 · Schweredruck am U-Boot</div>
-      <canvas id="liqCanvas" width="640" height="420" aria-label="Simulation: U-Boot in verschiedenen Tiefen, Pfeile zeigen den Wasserdruck auf die Außenwand"></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctl"><label for="lH">Tauchtiefe <output id="lHo">100 m</output></label><input type="range" id="lH" min="10" max="300" step="5" value="100"></div>
-      <div class="ctl"><label for="lRho">Gewässer</label>
-        <select id="lRho">
-          <option value="1030">Meer (Salzwasser, 1030 kg/m³)</option>
-          <option value="1000">See (Süßwasser, 1000 kg/m³)</option>
-        </select>
-      </div>
-      <div class="readout"><div>
-        <div class="sub">Wasserdruck auf die Außenwand</div>
-        <div class="num" id="lP">10,1 bar</div>
-        <div class="sub" id="lTot"></div>
-      </div></div>
-      <div class="calc" id="lCalc"></div>
-      <p class="note"><b>Beobachte:</b> Das Wasser drückt <b>von allen Seiten</b> auf das U-Boot, auch von unten. Die Pfeile stehen immer senkrecht auf der Außenwand. Je tiefer das U-Boot taucht, desto höher ist die Wassersäule darüber (rot markierte Teilchen) und desto größer wird der Druck. Faustregel: alle 10 m Wasser kommt etwa 1 bar dazu.</p>
-    </div>
-  </div>
+  <div class="video" data-yt="2J6sgHs3rwo" data-title="Blaise Pascal und der Druck" data-src="Video vom QR-Code auf dem Arbeitsblatt"></div>
+  <div data-task="dPascal"></div>
 </div></section>
 
 <!-- ===== ÜBEN ===== -->
@@ -373,7 +422,7 @@ table.mtab small{color:var(--muted)}
         <text x="60" y="110" text-anchor="middle" font-size="10.5" fill="var(--muted)">zusammendrückbar</text>
         <text x="180" y="110" text-anchor="middle" font-size="10.5" fill="var(--muted)">kaum zusammendrückbar</text>
       </svg>
-      <p>Im Gas haben die Teilchen viel Platz zwischen sich (Station 2 im Reiter „Modell“). In einer Flüssigkeit liegen sie dicht an dicht. Drückt ein Kolben auf eingeschlossenes Öl, wird es nicht kleiner. Es gibt den Druck sofort weiter.</p>
+      <p>Im Gas haben die Teilchen viel Platz zwischen sich (Station 2 im Reiter „Druck“). In einer Flüssigkeit liegen sie dicht an dicht. Drückt ein Kolben auf eingeschlossenes Öl, wird es nicht kleiner. Es gibt den Druck sofort weiter.</p>
     </div>
     <div class="idea">
       <div class="nr">2</div>
@@ -698,7 +747,30 @@ table.mtab small{color:var(--muted)}
   <div>
     <div class="eyebrow">Versuche</div>
     <h2>Einige Versuche zu Beginn</h2>
-    <p class="lead">Den ersten Versuch mit einem Druckmessgerät findest du als Simulation im Reiter <a href="#modell">Modell</a> (Station 3, U-Boot). Hier kommen die Versuche 2 und 3.</p>
+    <p class="lead">In Versuch 1 wird ein Druckmessgerät immer tiefer ins Wasser getaucht. Die Simulation zeigt das mit einem U-Boot. Danach folgen die Versuche 2 und 3.</p>
+  </div>
+
+  <div class="station">
+    <div>
+      <div class="eyebrow">Station 3 · Versuch 1: Druck messen am U-Boot</div>
+      <canvas id="liqCanvas" width="640" height="420" aria-label="Simulation: U-Boot in verschiedenen Tiefen, Pfeile zeigen den Wasserdruck auf die Außenwand"></canvas>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="lH">Tauchtiefe <output id="lHo">100 m</output></label><input type="range" id="lH" min="10" max="300" step="5" value="100"></div>
+      <div class="ctl"><label for="lRho">Gewässer</label>
+        <select id="lRho">
+          <option value="1030">Meer (Salzwasser, 1030 kg/m³)</option>
+          <option value="1000">See (Süßwasser, 1000 kg/m³)</option>
+        </select>
+      </div>
+      <div class="readout"><div>
+        <div class="sub">Wasserdruck auf die Außenwand</div>
+        <div class="num" id="lP">10,1 bar</div>
+        <div class="sub" id="lTot"></div>
+      </div></div>
+      <div class="calc" id="lCalc"></div>
+      <p class="note"><b>Beobachte:</b> Das Wasser drückt <b>von allen Seiten</b> auf das U-Boot, auch von unten. Die Pfeile stehen immer senkrecht auf der Außenwand. Je tiefer das U-Boot taucht, desto höher ist die Wassersäule darüber (rot markierte Teilchen) und desto größer wird der Druck. Faustregel: alle 10 m Wasser kommt etwa 1 bar dazu.</p>
+    </div>
   </div>
 
   <div class="station" id="station5">
@@ -1043,61 +1115,77 @@ function drawFA(){
   fx.fillText(al, Math.max(8, x0-fx.measureText(al).width-12), ground-8);
 }
 
-/* ---------- Station 2: Gas ---------- */
+/* ---------- Station 2: Gas (mit Energie) ---------- */
 const gc = document.getElementById('gasCanvas'), g = setupCanvas(gc);
 const gV = document.getElementById('gV'), gT = document.getElementById('gT'), gN = document.getElementById('gN');
 let parts = [], hits = [], paused = false;
-function speedFor(T){ return 2.2*Math.sqrt((T+273)/293); }
+let Vcur = 100, Tgas = 293, flow = 0, flowT = 0, gTick = 0;
 function spawn(n){
-  while (parts.length < n){
-    const a = Math.random()*Math.PI*2;
-    parts.push({x:0.05+Math.random()*0.3, y:0.1+Math.random()*0.8, a});
-  }
+  while (parts.length < n) parts.push({x:0.05+Math.random()*0.3*(Vcur/100), y:0.1+Math.random()*0.8, a:Math.random()*Math.PI*2});
   parts.length = n;
 }
 spawn(60);
 function gasGeom(){
-  const W = gc._w, H = gc._h, m = 14;
-  const left = m, top = m+8, bottom = H-m-8, full = W-m-40;
-  const right = left + (full-left)*(+gV.value/100);
+  const W = gc._w, H = gc._h;
+  const left = 30, top = 30, bottom = H-30, full = W-60;
+  const right = left + (full-left)*(Vcur/100);
   return {W,H,left,top,bottom,right,full};
 }
+const gasP = () => 1013*(gN.value/60)*(Tgas/293)/(Vcur/100);
 function updGasLabels(){
   document.getElementById('gVo').textContent = gV.value+' %';
   document.getElementById('gTo').textContent = gT.value+' °C';
   document.getElementById('gNo').textContent = gN.value;
-  const p = 1013*(gN.value/60)*((+gT.value+273)/293)/(gV.value/100);
+  const p = gasP();
   document.getElementById('gP').textContent = de(Math.round(p))+' hPa';
-  const Fk = p*100*0.005;
-  document.getElementById('gF').textContent = 'Kraft auf den Kolben (A = 50 cm²): F = p · A = '+de(Math.round(Fk))+' N';
+  document.getElementById('gF').textContent = 'Kraft auf den Kolben (A = 50 cm²): F = p · A = '+de(Math.round(p*100*0.005))+' N';
+  document.getElementById('gTemp').textContent = 'Temperatur des Gases: '+de(Math.round(Tgas-273))+' °C';
   const f = Math.min(1, p/6000);
   document.getElementById('gArc').setAttribute('stroke-dasharray', (f*100)+' 100');
-  const ang = Math.PI*(1-f);
-  const nd = document.getElementById('gNeedle');
+  const ang = Math.PI*(1-f), nd = document.getElementById('gNeedle');
   nd.setAttribute('x2', 42+30*Math.cos(ang)); nd.setAttribute('y2', 50-30*Math.sin(ang));
+  const E = (gN.value/60)*(Tgas/293);
+  document.getElementById('gEbar').style.width = Math.min(100, E/4*100)+'%';
+  document.getElementById('gEtxt').textContent = de(Math.round(E*10)/10,1)+'-fach';
   let note;
-  if (gV.value < 70) note = '<b>Weniger Platz:</b> Die Teilchen stoßen viel öfter gegen den Kolben. Der Druck steigt.';
+  if (flow > 0) note = '<b>Energie wird zugeführt:</b> Beim Hineinschieben gibt der Kolben Energie an die Teilchen ab. Sie werden schneller und prallen häufiger und heftiger gegen die Wände. Der Druck steigt.';
+  else if (flow < 0) note = '<b>Energie wird abgegeben:</b> Die Teilchen prallen auf den Kolben und schieben ihn hinaus. Dabei geben sie Energie ab und werden langsamer.';
+  else if (Tgas - (+gT.value+273) > 3) note = '<b>Nach dem Zusammenpressen</b> ist das Gas wärmer als die Umgebung. Es gibt nach und nach Wärme ab, dann sinkt der Druck ein wenig.';
+  else if (gV.value < 70) note = '<b>Eingeschlossenes Gas unter Druck:</b> Die Teilchen haben weniger Platz und stoßen öfter gegen alle Wände. Die roten Pfeile zeigen: Der Druck wirkt überall gleich stark, senkrecht auf jede Wand.';
   else if (gT.value > 120) note = '<b>Wärmer:</b> Die Teilchen sind schneller und prallen öfter und heftiger auf. Der Druck steigt.';
   else if (gT.value < -40) note = '<b>Kälter:</b> Die Teilchen werden langsamer. Es gibt weniger und schwächere Stöße.';
   else if (gN.value > 100) note = '<b>Mehr Teilchen:</b> Mehr Teilchen bedeuten mehr Stöße pro Sekunde. Der Druck steigt.';
-  else note = '<b>Probier es aus:</b> Schiebe den Kolben hinein. Die Teilchen haben weniger Platz und treffen öfter auf den Kolben.';
+  else note = '<b>Probier es aus:</b> Schiebe den Kolben langsam hinein. Achte auf die Geschwindigkeit der Teilchen, die Energie und den Druck.';
   document.getElementById('gNote').innerHTML = note;
 }
-[gV,gT,gN].forEach(el => el.addEventListener('input', () => { spawn(+gN.value); updGasLabels(); }));
+gV.addEventListener('input', updGasLabels);
+gT.addEventListener('input', () => { Tgas = +gT.value + 273; updGasLabels(); });
+gN.addEventListener('input', () => { spawn(+gN.value); updGasLabels(); });
 document.getElementById('gPause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Weiter' : 'Pause'; };
-document.getElementById('gReset').onclick = () => { gV.value=100; gT.value=20; gN.value=60; parts=[]; spawn(60); updGasLabels(); };
+document.getElementById('gReset').onclick = () => { gV.value=100; Vcur=100; gT.value=20; Tgas=293; gN.value=60; flow=0; parts=[]; spawn(60); updGasLabels(); };
 updGasLabels();
 
+function stepGas(){
+  const d = +gV.value - Vcur;
+  if (Math.abs(d) > 0.01){
+    const step = Math.sign(d)*Math.min(Math.abs(d), 0.25), Vn = Vcur + step;
+    Tgas *= Math.pow(Vcur/Vn, 0.4);
+    flow = step < 0 ? 1 : -1; flowT = 45; Vcur = Vn;
+  } else if (flowT > 0 && --flowT === 0) flow = 0;
+  Tgas += (+gT.value + 273 - Tgas)*0.004;
+}
+
 function drawGas(now){
+  if (!paused){ stepGas(); if (++gTick % 4 === 0) updGasLabels(); }
   const G = gasGeom(), {W,H,left,top,bottom,right} = G;
-  const iw = right-left, ih = bottom-top;
-  const sp = speedFor(+gT.value);
+  const ih = bottom-top;
+  const sp = 2.2*Math.sqrt(Tgas/293);
   if (!paused){
     for (const p of parts){
       let px = left + p.x*(G.full-left), py = top + p.y*ih;
       px += Math.cos(p.a)*sp; py += Math.sin(p.a)*sp;
       if (px < left+4){ px = left+4; p.a = Math.PI - p.a; }
-      if (px > right-4){ px = right-4; p.a = Math.PI - p.a; hits.push(now); p.flash = now; }
+      if (px > right-4){ if (Math.cos(p.a) > 0){ p.a = Math.PI - p.a; hits.push(now); p.flash = now; } px = right-4-Math.random()*3; }
       if (py < top+4){ py = top+4; p.a = -p.a; }
       if (py > bottom-4){ py = bottom-4; p.a = -p.a; }
       p.x = (px-left)/(G.full-left); p.y = (py-top)/ih;
@@ -1105,22 +1193,37 @@ function drawGas(now){
   }
   while (hits.length && now-hits[0] > 1000) hits.shift();
   g.clearRect(0,0,W,H);
-  // Zylinder
   g.fillStyle = css('--surface'); g.fillRect(left,top,G.full-left,ih);
+  // Kräfte auf die Wände: senkrecht, überall gleich groß
+  const p = gasP(), L = Math.max(5, Math.min(22, 4 + p/220)), red = css('--gauge'), lw = 1.5 + Math.min(2, p/2500);
+  for (let x = left+24; x < right-14; x += 46){ arrow(g, x, top+2, x, top-L, lw, red); arrow(g, x, bottom-2, x, bottom+L, lw, red); }
+  for (let y = top+22; y < bottom-10; y += 40){ arrow(g, left+2, y, left-L, y, lw, red); arrow(g, right+12, y-6, right+12+L, y-6, lw, red); }
   g.strokeStyle = css('--muted'); g.lineWidth = 3;
   g.beginPath(); g.moveTo(G.full+30,top); g.lineTo(left,top); g.lineTo(left,bottom); g.lineTo(G.full+30,bottom); g.stroke();
-  // Teilchen
+  // Teilchen: schnellere Teilchen haben einen längeren Bewegungsstrich
   const acc = css('--accent'), hot = css('--gauge');
-  for (const p of parts){
-    const px = left + p.x*(G.full-left), py = top + p.y*ih;
-    g.fillStyle = (p.flash && now-p.flash < 180) ? hot : acc;
+  g.strokeStyle = acc; g.globalAlpha = .45; g.lineWidth = 1.5;
+  for (const q of parts){
+    const px = left + q.x*(G.full-left), py = top + q.y*ih;
+    g.beginPath(); g.moveTo(px,py); g.lineTo(px-Math.cos(q.a)*sp*4, py-Math.sin(q.a)*sp*4); g.stroke();
+  }
+  g.globalAlpha = 1;
+  for (const q of parts){
+    const px = left + q.x*(G.full-left), py = top + q.y*ih;
+    g.fillStyle = (q.flash && now-q.flash < 180) ? hot : acc;
     g.beginPath(); g.arc(px,py,4,0,Math.PI*2); g.fill();
   }
   // Kolben
   g.fillStyle = css('--ink'); g.fillRect(right,top+2,10,ih-4);
   g.fillRect(right+10,top+ih/2-5,W-right-10,10);
-  // Bereich hinter Kolben
   g.fillStyle = css('--line'); g.globalAlpha=.35; g.fillRect(right+10,top+2,G.full-right,ih-4); g.globalAlpha=1;
+  // Energiefluss
+  if (flow !== 0){
+    const y = top+ih/2-24, x0 = Math.min(right+70, W-30), col = css('--ok');
+    if (flow > 0) arrow(g, x0+40, y, x0-20, y, 5, col); else arrow(g, x0-20, y, x0+40, y, 5, col);
+    g.fillStyle = col; g.font = '700 13px '+css('--f-mono'); g.textAlign = 'center';
+    g.fillText('Energie', x0+10, y-12); g.textAlign = 'left';
+  }
   document.getElementById('gHits').textContent = 'Stöße auf den Kolben: '+hits.length+' pro s';
 }
 
@@ -1226,7 +1329,8 @@ function drawLiq(now){
 }
 
 function loop(now){
-  if (!views.modell.hidden){ drawFA(); drawGas(now); drawLiq(now); }
+  if (!views.modell.hidden){ drawFA(); drawGas(now); }
+  if (!views.schweredruck.hidden) drawLiq(now);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -2569,12 +2673,252 @@ function drawSw(dt){
   ctx.fillText(label, TANK.x1 + 14, 200);
 }
 
+/* ================= DRUCK UND DRUCKMESSUNG (1.1) ================= */
+const vD = $('view-modell');
+
+/* --- Versuch 1: Luftballon unter der Vakuumglocke --- */
+const vac = stage('vacCanvas', 640, 380);
+const VAC = {cx:300, base:326, a:190, b:270, bx:300, by:212, r0:38, rmax:100};
+let vf = 1, vfT = 1, vacTick = 0;
+const vOut = [], vIn = [];
+for (let i = 0; i < 16; i++){ const an = Math.random()*6.283, rr = Math.sqrt(Math.random())*0.75; vIn.push({u:Math.cos(an)*rr, v:Math.sin(an)*rr, a:Math.random()*6.283}); }
+const balR = () => Math.min(VAC.rmax, VAC.r0*Math.pow(1/Math.max(vf, 0.01), 1/3));
+const inDome = (x, y) => y < VAC.base-6 && ((x-VAC.cx)/(VAC.a-8))**2 + ((y-VAC.base)/(VAC.b-8))**2 < 1;
+const vacFree = (x, y) => inDome(x, y) && Math.hypot(x-VAC.bx, y-VAC.by) > balR()+6;
+function addOut(fromInlet){
+  for (let k = 0; k < 300; k++){
+    const x = fromInlet ? VAC.cx+120+Math.random()*30 : VAC.cx-VAC.a+Math.random()*2*VAC.a;
+    const y = fromInlet ? VAC.base-12-Math.random()*20 : VAC.base-VAC.b+Math.random()*VAC.b;
+    if (vacFree(x, y)){ vOut.push({x, y, a:Math.random()*6.283}); return; }
+  }
+}
+for (let i = 0; i < 70; i++) addOut(false);
+const vacS = $('vacS');
+vacS.addEventListener('input', () => { vfT = vacS.value/100; });
+$('vacPump').onclick = () => { vfT = 0.05; };
+$('vacBack').onclick = () => { vfT = 1; };
+function drawVac(dt){
+  if (!vac.begin()) return;
+  const ctx = vac.ctx;
+  vf += (vfT - vf)*Math.min(1, (vfT < vf ? 0.8 : 1.6)*dt);
+  if (Math.abs(vfT - vf) < 0.002) vf = vfT;
+  const want = Math.round(70*vf);
+  while (vOut.length < want) addOut(vfT > vf);
+  while (vOut.length > want) vOut.splice(Math.floor(Math.random()*vOut.length), 1);
+  const r = balR(), s = 110*dt;
+  for (const q of vOut){
+    const dx = q.x-VAC.bx, dy = q.y-VAC.by, d = Math.hypot(dx, dy);
+    if (d < r+6){ q.x = VAC.bx + dx/(d||1)*(r+8); q.y = VAC.by + dy/(d||1)*(r+8); }
+    const nx = q.x + Math.cos(q.a)*s, ny = q.y + Math.sin(q.a)*s;
+    if (vacFree(nx, ny)){ q.x = nx; q.y = ny; } else q.a += Math.PI + (Math.random()-0.5)*1.2;
+  }
+  for (const q of vIn){
+    const nu = q.u + Math.cos(q.a)*s/r, nv = q.v + Math.sin(q.a)*s/r;
+    if (nu*nu + nv*nv < 0.8) { q.u = nu; q.v = nv; } else q.a += Math.PI + (Math.random()-0.5)*1.2;
+  }
+  // Pumpe und Schlauch
+  ctx.strokeStyle = css('--muted'); ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(VAC.cx+150, VAC.base+10); ctx.lineTo(VAC.cx+150, 360); ctx.lineTo(560, 360); ctx.lineTo(560, 345); ctx.stroke();
+  ctx.fillStyle = css('--ink'); ctx.fillRect(530, 290, 90, 56);
+  ctx.fillStyle = css('--surface'); font(ctx, 700, 12); ctx.textAlign = 'center'; ctx.fillText('Vakuum-', 575, 314); ctx.fillText('pumpe', 575, 330); ctx.textAlign = 'left';
+  if (Math.abs(vfT - vf) > 0.01){
+    ctx.fillStyle = css('--accent'); font(ctx, 700, 11); ctx.textAlign = 'right';
+    ctx.fillText(vfT < vf ? 'Pumpe läuft …' : 'Luft strömt ein …', 625, 280); ctx.textAlign = 'left';
+  }
+  // Glocke
+  ctx.fillStyle = css('--accent-soft'); ctx.globalAlpha = 0.25 + 0.75*vf;
+  ctx.beginPath(); ctx.ellipse(VAC.cx, VAC.base, VAC.a, VAC.b, 0, Math.PI, 2*Math.PI); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = css('--muted'); ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(VAC.cx, VAC.base, VAC.a, VAC.b, 0, Math.PI, 2*Math.PI); ctx.stroke();
+  ctx.fillStyle = css('--ink'); ctx.fillRect(VAC.cx-VAC.a-20, VAC.base, 2*VAC.a+40, 12);
+  // Luftteilchen außen
+  ctx.fillStyle = css('--accent');
+  for (const q of vOut){ ctx.beginPath(); ctx.arc(q.x, q.y, 3.5, 0, 6.283); ctx.fill(); }
+  // Ballon
+  ctx.fillStyle = css('--gauge'); ctx.globalAlpha = 0.16;
+  ctx.beginPath(); ctx.arc(VAC.bx, VAC.by, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = css('--gauge'); ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = css('--gauge');
+  ctx.beginPath(); ctx.moveTo(VAC.bx, VAC.by+r-2); ctx.lineTo(VAC.bx-7, VAC.by+r+10); ctx.lineTo(VAC.bx+7, VAC.by+r+10); ctx.fill();
+  for (const q of vIn){ ctx.beginPath(); ctx.arc(VAC.bx+q.u*r, VAC.by+q.v*r, 3.5, 0, 6.283); ctx.fill(); }
+  font(ctx, 700, 13); ctx.fillStyle = css('--ink');
+  ctx.fillText('Glasglocke', 20, 40);
+  ctx.fillStyle = css('--gauge'); ctx.fillText('Luftballon', VAC.bx + r + 10, VAC.by - r*0.6);
+  if (++vacTick % 6 === 0){
+    vacS.value = Math.round(vf*100);
+    $('vacSo').textContent = Math.round(vf*100)+' %';
+    $('vacP').textContent = '≈ ' + de(Math.round(1013*vf)) + ' hPa';
+    const V = (r/VAC.r0)**3;
+    $('vacInfo').innerHTML = `Luftteilchen in der Glocke: ${vOut.length} · im Ballon: ${vIn.length}<br>Volumen des Ballons: ${de(Math.round(V*10)/10,1)}-fach` + (r >= VAC.rmax-0.5 ? ' (stößt fast an die Glocke)' : '');
+  }
+}
+
+/* --- Versuch 2: Verbundene Spritzen --- */
+const syr = stage('syrCanvas', 640, 300);
+let syrAuto = false, syrPh = 0;
+const syrS = $('syrS'), syrF = $('syrF'), syrK = $('syrK');
+$('syrAuto').onclick = e => { syrAuto = !syrAuto; e.target.textContent = syrAuto ? 'Anhalten' : 'Abwechselnd hin und her'; if (syrAuto) syrPh = Math.asin(Math.max(-1, Math.min(1, syrS.value/50 - 1))); };
+function syrCalc(){
+  const s = syrS.value/100, F1 = +syrF.value, k = +syrK.value, s1 = s*4, s2 = s1/k;
+  $('syrSo').textContent = de(s1,1).replace(/^(\d+)$/,'$1,0') + ' cm';
+  $('syrFo').textContent = F1 + ' N';
+  $('syrCalc').innerHTML =
+    `<span style="color:var(--gauge)">p</span> = F₁ : A₁ = ${F1} N : 1,0 cm² = <b>${de(F1)} N/cm²</b> = ${de(F1*1e4)} Pa<br>` +
+    `F₂ = <span style="color:var(--gauge)">p</span> · A₂ = ${de(F1)} N/cm² · ${k},0 cm² = <b>${de(F1*k)} N</b><br>` +
+    `<span style="color:var(--muted)">${k}-fache Fläche → ${k}-fache Kraft · Weg: s₁ = ${de(s1,1)} cm, s₂ = s₁ : ${k} = ${de(s2,2)} cm</span>`;
+}
+[syrS, syrF, syrK].forEach(el => el.addEventListener('input', syrCalc)); syrCalc();
+function drawSyr(dt){
+  if (syrAuto){ syrPh += dt*1.4; syrS.value = Math.round(50 + 50*Math.sin(syrPh)); syrCalc(); }
+  if (!syr.begin()) return;
+  const ctx = syr.ctx, s = syrS.value/100, F1 = +syrF.value, k = +syrK.value;
+  const cy = 120, h1 = 12, h2 = h1*Math.sqrt(k);
+  const water = css('--water'), ink = css('--ink'), mute = css('--muted');
+  const x1 = 170 + s*100, x2 = 392 + s*100/k;
+  // Wasser
+  ctx.fillStyle = water; ctx.globalAlpha = .45;
+  ctx.fillRect(x1, cy-h1, 280-x1, 2*h1); ctx.fillRect(360, cy-h2, x2-360, 2*h2); ctx.globalAlpha = 1;
+  ctx.strokeStyle = water; ctx.lineWidth = 7; ctx.globalAlpha = .55;
+  ctx.beginPath(); ctx.moveTo(280, cy); ctx.lineTo(302, cy); ctx.lineTo(302, 230); ctx.lineTo(338, 230); ctx.lineTo(338, cy); ctx.lineTo(360, cy); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = mute; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(296, cy-4); ctx.lineTo(306, cy-4); ctx.lineTo(306, 234); ctx.lineTo(334, 234); ctx.lineTo(334, cy-4); ctx.lineTo(344, cy-4); ctx.stroke();
+  // Spritzen
+  ctx.strokeStyle = mute; ctx.lineWidth = 2.5;
+  ctx.strokeRect(150, cy-h1, 130, 2*h1); ctx.strokeRect(280, cy-4, 16, 8);
+  ctx.strokeRect(360, cy-h2, 110, 2*h2); ctx.strokeRect(344, cy-4, 16, 8);
+  // Kolben
+  ctx.fillStyle = ink;
+  ctx.fillRect(x1-6, cy-h1+1, 6, 2*h1-2); ctx.fillRect(x1-126, cy-3, 120, 6); ctx.fillRect(x1-132, cy-18, 6, 36);
+  ctx.fillRect(x2, cy-h2+1, 6, 2*h2-2); ctx.fillRect(x2+6, cy-3, 80, 6); ctx.fillRect(x2+86, cy-24, 6, 48);
+  // Kräfte
+  const L1 = 8 + F1*1.4, L2 = 8 + F1*k*1.4;
+  arrow(ctx, x1-136-L1, cy, x1-136, cy, 4, css('--accent'));
+  arrow(ctx, x2+96+L2, cy, x2+96, cy, 3 + k, css('--ok'));
+  const sub = (t, u, x, y, col) => { ctx.fillStyle = col; font(ctx, 700, 15); ctx.fillText(t, x, y); font(ctx, 700, 10); ctx.fillText(u, x+9, y+4); };
+  sub('F', '1', Math.max(2, x1-136-L1), cy-18, css('--accent')); sub('F', '2', x2+96+L2/2-6, cy-30, css('--ok'));
+  font(ctx, 400, 11); ctx.fillStyle = mute; ctx.fillText(F1+' N', Math.max(2, x1-136-L1), cy+22); ctx.fillText(F1*k+' N', x2+96+L2/2-10, cy+34);
+  font(ctx, 400, 12); ctx.fillStyle = mute;
+  ctx.fillText('A₁ = 1,0 cm²', 170, cy+h1+22); ctx.fillText('A₂ = '+k+',0 cm²', 370, cy+h2+22);
+  ctx.fillText('dünne Spritze', 170, cy+h1+38); ctx.fillText('dicke Spritze', 370, cy+h2+38);
+  ctx.fillStyle = css('--gauge'); font(ctx, 700, 12); ctx.textAlign = 'center';
+  ctx.fillText('überall gleicher Druck im Wasser', 320, 262); ctx.textAlign = 'left';
+}
+
+/* --- Lückentexte --- */
+buildCloze(vD.querySelector('[data-cloze="dCloze1"]'), 'Merksatz: Druck in eingeschlossenen Gasen', [
+  'Wenn ein {eingeschlossenes|offenes|ausströmendes} Gas zusammengepresst wird, nimmt der {Druck|Ortsfaktor|Teilchenzahl} im Gas {zu|ab}. Er ist {überall|nur am Kolben|nur am Boden} im Gas {gleich groß|unterschiedlich groß}.'
+]);
+buildCloze(vD.querySelector('[data-cloze="dCloze2"]'), 'Merksätze: Energie und Teilchenmodell', [
+  '<b>Energie:</b> Durch das {Hineinschieben|Herausziehen|Festhalten} des Kolbens wird dem {eingeschlossenen|ausströmenden} Gas {Energie|Masse|Volumen} zugeführt. In der Luft mit erhöhtem {Druck|Volumen} steckt also mehr {Energie|Masse} als zuvor.',
+  'Das {zusammengepresste|ausgedehnte} Gas kann den Kolben auch wieder {herausschieben|festhalten} und dabei die {gespeicherte Energie|zusätzliche Masse} erneut abgeben.',
+  '<b>Teilchenmodell:</b> Beim {Hineinschieben|Herausziehen} gibt der Kolben {Energie|Teilchen} an die {Gasteilchen|Wände} ab. Ihre {Bewegungsenergie|Masse} nimmt zu, sie prallen {häufiger|seltener} und {heftiger|schwächer} gegen die {Wände|Nachbarteilchen}.',
+  'Wenn der Kolben wieder {losgelassen|festgehalten} wird, schieben ihn die auf ihn {prallenden Teilchen|ruhenden Teilchen} heraus und geben dabei {Energie|Masse} ab.'
+]);
+buildCloze(vD.querySelector('[data-cloze="dCloze3"]'), 'Merksätze: Druckmessung', [
+  'Wenn in einer {Flüssigkeit|Holzplatte} oder in einem {Gas|Vakuum} ein {Druck|Volumen} herrscht, dann wirken {Kräfte senkrecht|Kräfte parallel} auf alle {Begrenzungsflächen|Teilchen}.',
+  'Der {Betrag|Ort} F dieser {Kräfte|Flächen} ist dabei {proportional|umgekehrt proportional} zur {Fläche|Masse} A. Den {Quotienten|Summe|Produkt} aus diesen beiden Größen nennen wir {Druck|Kraft} p: p = F : A.',
+  'Die Einheit des Drucks ist 1 {Pascal|Newton|Bar} (1 {Pa|N|bar}). Es gilt 1 Pa = 1 N/m².',
+  'Oft gibt man den Druck auch in der Einheit Bar an: 1 bar = {100 000|1000|100} Pa bzw. 1 mbar = {100|1000|10} Pa = 1 hPa.'
+]);
+
+/* --- Aufgaben --- */
+const figA1 = `<svg viewBox="0 0 440 210" style="width:100%;max-width:440px;height:auto;display:block" aria-label="Zwei mit Wasser gefüllte Zylinder, durch ein Rohr verbunden. Auf dem linken Kolben liegt ein Wägestück.">
+  <path d="M60 70 V178 H360 V70" fill="none" stroke="var(--muted)" stroke-width="2.5"/>
+  <path d="M120 70 V150 H280 V70" fill="none" stroke="var(--muted)" stroke-width="2.5"/>
+  <path d="M61 86 H119 V151 H281 V86 H359 V177 H61Z" fill="var(--water)" opacity=".45"/>
+  <rect x="61" y="80" width="58" height="6" fill="var(--ink)"/><rect x="281" y="80" width="78" height="6" fill="var(--ink)"/>
+  <rect x="72" y="50" width="36" height="30" rx="3" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/>
+  <text x="90" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">1 kg</text>
+  <path d="M90 92 V128" stroke="var(--gauge)" stroke-width="3"/><path d="M90 136 l-6 -10 h12z" fill="var(--gauge)"/>
+  <text x="140" y="118" font-size="12" font-weight="700" fill="var(--gauge)">F<tspan font-size="9" dy="3">G</tspan><tspan dy="-3"> = 9,8 N</tspan></text>
+  <text x="66" y="200" font-size="12" font-weight="700" fill="var(--ink)">A₁ = 3,1 cm²</text>
+  <text x="290" y="200" font-size="12" fill="var(--muted)">Kolben 2</text>
+  <text x="18" y="40" font-size="12" fill="var(--muted)">Kolben 1</text>
+  <text x="200" y="170" text-anchor="middle" font-size="11" fill="var(--muted)">Wasser</text>
+</svg>`;
+mountTasks({
+  dV1: {label:'V1', title:'Fragen zu Versuch 1', parts:[
+    {kind:'mc', q:'Was passiert mit dem Luftballon, wenn die Luft aus der Glocke gepumpt wird?', opts:[
+      ['Er wird größer.', true, 'Richtig. Die eingeschlossene Luft im Ballon dehnt ihn aus.'],
+      ['Er wird kleiner.', false, 'Beobachte den Ballon in der Simulation noch einmal.'],
+      ['Er bleibt gleich groß.', false, 'Beobachte den Ballon in der Simulation noch einmal.']]},
+    {kind:'mc', q:'Wie lässt sich das mit dem Teilchenmodell erklären?', opts:[
+      ['Von außen stoßen immer weniger Luftteilchen gegen die Ballonhaut. Die Luft im Ballon drückt jetzt stärker als die Luft außen und dehnt ihn aus.', true, 'Genau. Der Ballon wächst so lange, bis der Druck innen und außen gleich groß ist.'],
+      ['Die Pumpe saugt den Ballon nach außen.', false, 'Die Pumpe entfernt nur Luft aus der Glocke. Sie zieht nicht am Ballon.'],
+      ['Im Ballon entstehen neue Luftteilchen.', false, 'Die Anzahl der Teilchen im Ballon bleibt gleich.']]},
+    {kind:'mc', q:'Was passiert, wenn man die Luft wieder zurückströmen lässt?', opts:[
+      ['Der Ballon wird wieder so klein wie am Anfang.', true, 'Richtig. Außen stoßen wieder genauso viele Teilchen gegen die Ballonhaut wie vorher.'],
+      ['Der Ballon bleibt groß.', false, 'Probiere es in der Simulation aus.'],
+      ['Der Ballon wird kleiner als am Anfang.', false, 'Probiere es in der Simulation aus.']]}
+  ]},
+  dV2: {label:'V2', title:'Fragen zu Versuch 2', parts:[
+    {kind:'mc', q:'Du schiebst den Kolben der dünnen Spritze hinein. Was passiert mit dem Kolben der dicken Spritze?', opts:[
+      ['Er wird ein kürzeres Stück herausgeschoben.', true, 'Richtig. Das verdrängte Wasser verteilt sich in der dicken Spritze auf eine größere Fläche.'],
+      ['Er wird genauso weit herausgeschoben.', false, 'Vergleiche die Wege s₁ und s₂ in der Rechnung neben der Simulation.'],
+      ['Er bewegt sich nicht.', false, 'Wasser lässt sich kaum zusammendrücken. Es muss in die andere Spritze ausweichen.']]},
+    {kind:'mc', q:'An welcher Spritze musst du stärker drücken, damit sich die Kolben nicht bewegen?', opts:[
+      ['An der dicken Spritze.', true, 'Richtig. Der Druck ist im ganzen Wasser gleich. Auf die größere Fläche wirkt die größere Kraft: F = p · A.'],
+      ['An der dünnen Spritze.', false, 'Vergleiche die Kraftpfeile F₁ und F₂.'],
+      ['An beiden gleich stark.', false, 'Der Druck ist gleich groß, die Kräfte aber nicht.']]},
+    {kind:'html', html:'<p class="hint">Genau so funktionieren hydraulische Anlagen wie die Fahrradbremse. Mehr dazu findest du im Reiter <a href="#hydraulik">Hydraulik</a>.</p>'}
+  ]},
+  dA1: {label:'1', title:'Druck im Wasser', prompt:'Berechne den Druck im Wasser der Anordnung, wenn durch die Masse auf den Kolben 1 (A₁ = 3,1 cm²) eine Kraft mit dem Betrag F<sub>G</sub> = 9,8 N wirkt.', parts:[
+    {kind:'html', html:figA1},
+    {kind:'num', lbl:'p =', units:{'Pa':1,'hPa':100,'bar':1e5,'N/cm²':1e4}, c:9.8/3.1e-4, sig:2,
+     show:'p = F : A = 9,8 N : 3,1 · 10⁻⁴ m² ≈ 3,2 · 10⁴ Pa (≈ 0,32 bar).',
+     why:'Die Angaben 9,8 N und 3,1 cm² haben zwei gültige Ziffern.',
+     alsoOk:[[32000,5]], alsoMsg:'Mit Zehnerpotenz sieht man die zwei gültigen Ziffern besser: 3,2 · 10⁴ Pa.',
+     diag:[[9.8/3.1, 'In N/cm² stimmt die Zahl. Rechne noch in Pa um: 1 N/cm² = 10 000 Pa.'],[9.8*3.1e-4, 'Druck ist Kraft <b>geteilt</b> durch Fläche.'],[9.8/3.1e-2, 'Prüfe die Umrechnung der Fläche: 1 cm² = 0,0001 m².'],[3.1e-4/9.8, 'Umgekehrt: p = F : A.']]}
+  ], tips:['Gegeben: F = 9,8 N, A = 3,1 cm². Gesucht: der Druck p.', 'Rechne die Fläche in m² um: 3,1 cm² = 0,00031 m² = 3,1 · 10⁻⁴ m². Dann p = F : A.'],
+  sol:[['Gegeben','F = 9,8 N; A = 3,1 cm² = 3,1 · 10⁻⁴ m²'],['Gesucht','p'],['Formel','p = F : A'],['Rechnung','p = 9,8 N : 3,1 · 10⁻⁴ m² = 31 613 Pa'],['Ergebnis','p ≈ 3,2 · 10⁴ Pa ≈ 0,32 bar']]},
+  dA2: {label:'2', title:'Autoreifen', prompt:'Der Druck in einem Autoreifen beträgt 3,5 bar. Berechne den Betrag der Kraft, die die eingeschlossene Luft auf 1,0 cm² der Reifenfläche ausübt.', parts:[
+    {kind:'num', lbl:'F =', units:{'N':1,'kN':1000}, c:35, sig:2,
+     show:'F = p · A = 350 000 Pa · 1,0 · 10⁻⁴ m² = 35 N.',
+     why:'Die Angaben 3,5 bar und 1,0 cm² haben zwei gültige Ziffern.',
+     diag:[[350000, 'Rechne die Fläche in m² um: 1,0 cm² = 0,0001 m².'],[3.5, 'Rechne den Druck in Pa um: 3,5 bar = 350 000 Pa.'],[3500, 'Prüfe die Umrechnung: 1 bar = 100 000 Pa und 1 cm² = 0,0001 m².'],[350, 'Prüfe die Umrechnung: 1 bar = 100 000 Pa und 1 cm² = 0,0001 m².'],[3.5e9, 'Rechne die Fläche in m² um und multipliziere: F = p · A.']]}
+  ], tips:['Stelle die Formel p = F : A nach F um: F = p · A.', 'Rechne um: 3,5 bar = 350 000 Pa und 1,0 cm² = 0,0001 m².'],
+  sol:[['Gegeben','p = 3,5 bar = 3,5 · 10⁵ Pa; A = 1,0 cm² = 1,0 · 10⁻⁴ m²'],['Gesucht','F'],['Formel','p = F : A → F = p · A'],['Rechnung','F = 3,5 · 10⁵ Pa · 1,0 · 10⁻⁴ m² = 35 N'],['Ergebnis','F = 35 N']]},
+  dA3: {label:'3', title:'Luftpumpe', prompt:'In einer Luftpumpe steht die eingeschlossene Luft unter einem Druck von 1,8 bar. Dadurch wird auf die Fläche des Kolbens eine Kraft von F = 0,30 kN ausgeübt. Berechne die Querschnittsfläche des Kolbens.', parts:[
+    {kind:'num', lbl:'A =', units:{'cm²':1e-4,'m²':1,'mm²':1e-6}, c:300/1.8e5, sig:2,
+     show:'A = F : p = 300 N : 180 000 Pa ≈ 1,7 · 10⁻³ m² = 17 cm².',
+     why:'Die Angaben 1,8 bar und 0,30 kN haben zwei gültige Ziffern.',
+     diag:[[1.8e5/300, 'Umgekehrt: A = F : p.'],[300*1.8e5, 'Die Fläche erhältst du durch <b>Teilen</b>: A = F : p.'],[0.3/1.8e5, 'Rechne die Kraft in N um: 0,30 kN = 300 N.'],[300/1.8, 'Rechne den Druck in Pa um: 1,8 bar = 180 000 Pa.'],[300/1.8e5*1e-4, 'Prüfe die Einheit: Das Ergebnis von N : Pa ist in m².']]}
+  ], tips:['Stelle die Formel p = F : A nach A um: A = F : p.', 'Rechne um: 0,30 kN = 300 N und 1,8 bar = 180 000 Pa. Das Ergebnis ist dann in m². Für cm² multiplizierst du mit 10 000.'],
+  sol:[['Gegeben','p = 1,8 bar = 1,8 · 10⁵ Pa; F = 0,30 kN = 300 N'],['Gesucht','A'],['Formel','p = F : A → A = F : p'],['Rechnung','A = 300 N : 1,8 · 10⁵ Pa = 0,00167 m²'],['Ergebnis','A ≈ 1,7 · 10⁻³ m² = 17 cm²']]},
+  dPascal: {label:'F', title:'Fragen zum Video', parts:[
+    {kind:'mc', multi:true, q:'<b>A</b> In welchem Jahrhundert lebte Blaise Pascal?', opts:[
+      ['Im 16. Jahrhundert.', false, 'Pascal lebte von 1623 bis 1662.'],['Im 17. Jahrhundert.', true, 'Richtig: 1623 bis 1662.'],['Im 18. Jahrhundert.', false, 'Pascal lebte von 1623 bis 1662.']]},
+    {kind:'mc', multi:true, q:'<b>B</b> Was war Pascals erste Erfindung?', opts:[
+      ['Ein Barometer.', false, 'Das Quecksilberbarometer geht auf Torricelli zurück.'],['Eine mechanische Rechenmaschine.', true, 'Richtig. Die „Pascaline“ baute er als junger Mann, um seinem Vater beim Rechnen zu helfen.'],['Ein Buch über Kegelschnitte.', false, 'Das war eine mathematische Schrift, keine Erfindung.']]},
+    {kind:'mc', multi:true, q:'<b>C</b> Wie hoch steht in einer umgestülpten Glasröhre die Quecksilbersäule?', opts:[
+      ['ca. 76 mm.', false, 'Zu wenig.'],['ca. 76 cm.', true, 'Richtig. Auf Meereshöhe trägt der Luftdruck eine Quecksilbersäule von etwa 76 cm.'],['ca. 76 m.', false, 'Viel zu viel. Etwa 10 m wären es bei Wasser.']]},
+    {kind:'mc', multi:true, q:'<b>D</b> Was verhindert das vollständige Auslaufen des Quecksilbers aus der Glasröhre?', opts:[
+      ['Der Durchmesser der Glasröhre.', false, 'Die Höhe der Säule hängt nicht vom Durchmesser ab.'],['Das Becken ist voll und kann kein weiteres Quecksilber mehr aufnehmen.', false, 'Das Becken könnte noch mehr aufnehmen.'],['Das Gewicht der Luft über dem ausgelaufenen Quecksilber.', true, 'Richtig. Die Luft drückt auf das Quecksilber im Becken und hält so die Säule in der Röhre.']]},
+    {kind:'mc', multi:true, q:'<b>E</b> Was besagt Pascals Theorie über die Höhe der Quecksilbersäule?', opts:[
+      ['Die Höhe hängt nicht vom Durchmesser der Glasröhre ab.', true, 'Das stimmt: Es kommt nur auf den Luftdruck an.'],['Die Höhe nimmt mit steigender Höhe über dem Meeresspiegel auch zu.', false, 'Weiter oben liegt weniger Luft über dem Becken. Der Luftdruck ist kleiner.'],['Die Höhe ist auf einem Berg geringer.', true, 'Richtig. Das wurde 1648 am Berg Puy de Dôme überprüft.']]},
+    {kind:'mc', multi:true, q:'<b>F</b> Was kann man laut Pascal mit einem Barometer alles messen?', opts:[
+      ['Die Höhendifferenz zweier Orte.', true, 'Richtig. Aus dem Unterschied des Luftdrucks erhält man den Höhenunterschied.'],['Den Temperaturunterschied zwischen Berg und Tal.', false, 'Dafür braucht man ein Thermometer.'],['Das Aufziehen eines Tief- oder eines Hochdruckgebietes.', true, 'Richtig. Darum nutzt man Barometer für die Wettervorhersage.']]},
+    {kind:'mc', multi:true, q:'<b>G</b> Beim Aufziehen eines Hochdruckgebietes …', opts:[
+      ['… steigt die Quecksilbersäule in der Glasröhre.', true, 'Richtig. Der größere Luftdruck drückt die Säule höher.'],['… sinkt die Quecksilbersäule in der Glasröhre.', false, 'Das passiert bei einem Tiefdruckgebiet.'],['… bleibt die Höhe der Quecksilbersäule gleich.', false, 'Die Höhe hängt vom Luftdruck ab.']]},
+    {kind:'mc', multi:true, q:'<b>H</b> Was besagt das Prinzip der kommunizierenden Röhren?', opts:[
+      ['Flüssigkeit strömt aus dem höheren Gefäß in das niedrigere Gefäß.', false, 'Sie strömt nur so lange, bis überall derselbe Stand erreicht ist.'],['Flüssigkeit strömt aus dem größeren Gefäß in das kleinere Gefäß.', false, 'Die Größe der Gefäße spielt keine Rolle.'],['Flüssigkeiten befinden sich in miteinander verbundenen Gefäßen auf dem gleichen Niveau.', true, 'Richtig.']]},
+    {kind:'mc', multi:true, q:'<b>I</b> Nach welchem Prinzip arbeiten hydraulische Kraftwandler?', opts:[
+      ['Flüssigkeiten verformen sich unter Druck kaum und geben den Druck weiter.', true, 'Richtig.'],['Auf die größere Begrenzungsfläche wirkt eine größere Kraft.', true, 'Richtig: F = p · A.'],['Ein langer Hub bei kleiner Kraft im Hydraulikzylinder erzeugt eine große Kraft mit geringem Hub.', true, 'Richtig. Kraft gewonnen, Weg verloren.']]},
+    {kind:'mc', multi:true, q:'<b>J</b> Statt der unhandlichen Einheit Pascal verwendet man in der Meteorologie Hektopascal (hPa). Wie groß ist der Luftdruck unter normalen Bedingungen?', opts:[
+      ['1013 hPa.', true, 'Richtig.'],['1017 hPa.', false, 'Der Normwert ist 1013 hPa.'],['101 300 Pa.', true, 'Richtig, das ist derselbe Wert wie 1013 hPa.']]},
+    {kind:'mc', multi:true, q:'<b>K</b> Womit sind moderne Flugzeuge ausgerüstet, damit sie in großer Höhe Passagiere transportieren können?', opts:[
+      ['Mit Düsentriebwerken.', false, 'Die braucht das Flugzeug zum Fliegen, nicht für die Passagiere.'],['Mit Druckkabinen.', true, 'Richtig. In großer Höhe ist der Luftdruck zu niedrig zum Atmen. In der Kabine wird er künstlich erhöht.'],['Mit großen Tragflächen.', false, 'Die sorgen für den Auftrieb des Flugzeugs.']]}
+  ]}
+});
+bindHold(vD);
+
 /* --- Zeichenschleife --- */
 let lastT = 0;
 function loop(now){
   const dt = Math.min(0.05, (now - lastT)/1000 || 0); lastT = now;
   if (!vS.hidden){ drawJet(dt); drawGraph(); drawDive(now); }
   if (!vA.hidden){ drawKm(); drawSw(dt); }
+  if (!vD.hidden){ drawVac(dt); drawSyr(dt); }
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
