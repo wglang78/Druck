@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Druckwerkstatt</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: Laborheft – Kopfzeile mit zwei Reitern, darunter zweispaltige Versuchsstationen (Simulation | Messwerte), die auf dem Handy stapeln */
 :root{
@@ -179,6 +178,7 @@ details.box summary{cursor:pointer;font-weight:700}
 .vhead .sub{color:var(--muted);font-size:.85rem}
 .vicon{width:46px;height:46px;flex:none;border-radius:12px;background:var(--gauge);color:#fff;display:grid;place-items:center;font-size:1.2rem}
 .vframe{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.yt-gate{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center}.yt-gate b{font-size:1.15em}.yt-gate small{opacity:.85;max-width:34em;line-height:1.4}.yt-gate:hover b,.yt-gate:focus-visible b{text-decoration:underline}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlink{font-weight:700;color:var(--accent)}
 ul.cloze{margin:0;padding-left:1.2em;display:grid;gap:12px;line-height:2.1}
@@ -2137,12 +2137,13 @@ function bindHold(root){
   root.querySelectorAll('[data-tip]').forEach(b => { if (b.dataset.tbound) return; b.dataset.tbound = 1; b.addEventListener('click', () => { $(b.dataset.tip).hidden = false; }); });
 }
 
-/* --- Videos --- */
+/* --- Videos (Zwei-Klick-Lösung: YouTube lädt erst nach Klick) --- */
+function ytLoad(btn){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.yt+'?autoplay=1';f.title=btn.dataset.title||'Video';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';btn.replaceWith(f);}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt-gate');if(b)ytLoad(b);});
 document.querySelectorAll('.video[data-yt]').forEach(v => {
   const id = v.dataset.yt, url = 'https://www.youtube.com/watch?v='+id;
   const embed = /github\.io$/.test(location.hostname);
   v.innerHTML = `<div class="vhead"><span class="vicon" aria-hidden="true">▶</span><div><div class="eyebrow">Lernvideo</div><b>${v.dataset.title}</b><div class="sub">${v.dataset.src}</div></div></div>` +
-    (embed ? `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${v.dataset.title}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : '') +
+    (embed ? `<div class="vframe"><button type="button" class="yt-gate" data-yt="${id}" data-title="${v.dataset.title}"><b>▶ Video laden</b><small>Erst beim Klick wird das Video von YouTube (Google) geladen. Dabei werden Daten wie deine IP-Adresse an Google übertragen.</small></button></div>` : '') +
     `<a class="vlink" href="${url}" target="_blank" rel="noopener">Video auf YouTube ansehen ↗</a>`;
 });
 
